@@ -1,5 +1,14 @@
 # Cloudflare Pages / Assets Redirects
 # https://developers.cloudflare.com/pages/configuration/redirects/
 
-/pricing     /ar/pricing/     301
-/en/pricing  /en/pricing/     301
+/pricing        /ar/pricing/        301
+/services       /ar/services/       301
+/contact        /ar/contact/        301
+/our-work       /ar/our-work/       301
+/service-areas  /ar/service-areas/  301
+
+/en/pricing     /en/pricing/        301
+/en/services    /en/services/       301
+/en/contact     /en/contact/        301
+/en/our-work    /en/our-work/       301
+/en/service-areas /en/service-areas/ 301

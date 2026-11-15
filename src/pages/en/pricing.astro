@@ -12,31 +12,55 @@ import { SITE }          from '../../data/site';
 
 const schema = JSON.stringify({
   "@context": "https://schema.org",
-  "@type": "HomeAndConstructionBusiness",
-  "name": "JaliBlaat Al Batin | Leadership & Stoneworks Field Team",
-  "founder": {
-    "@type": "Person",
-    "name": "Amir Chamkani",
-    "jobTitle": "Chief Executive Officer & Stoneworks Director",
-    "telephone": SITE.phone
-  },
-  "telephone": SITE.phone,
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": SITE.address.street,
-    "addressLocality": SITE.address.city,
-    "addressRegion": SITE.address.region,
-    "addressCountry": SITE.address.country
-  },
-  "areaServed": SITE.districts.en,
-  "description": "Meet the master stoneworkers and precision stone restoration team in Hafar Al-Batin led by CEO Amir Chamkani. Free on-site diagnostic, Klindex machinery, and certified shine warranty."
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": SITE.url + '/en/'
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Pricing & Team",
+          "item": SITE.url + '/en/pricing/'
+        }
+      ]
+    },
+    {
+      "@type": "HomeAndConstructionBusiness",
+      "name": "JaliBlaat Al Batin | Pricing & Stoneworks Field Team",
+      "founder": {
+        "@type": "Person",
+        "name": "Amir Chamkani",
+        "jobTitle": "Chief Executive Officer & Stoneworks Director",
+        "telephone": SITE.phone
+      },
+      "telephone": SITE.phone,
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": SITE.address.street,
+        "addressLocality": SITE.address.city,
+        "addressRegion": SITE.address.region,
+        "addressCountry": SITE.address.country
+      },
+      "areaServed": SITE.districts.en,
+      "description": "Meet the master stoneworkers and precision stone restoration team in Hafar Al-Batin led by CEO Amir Chamkani. Pricing from SAR 12/m², free on-site diagnostic, Klindex machinery, and certified shine warranty."
+    }
+  ]
 });
 ---
 
 <PageLayout
-  title="0539811299 Master Tile & Marble Team in Hafar Al-Batin | Amir Chamkani"
-  description="0539811299 Master marble and tile polishing craftsmen in Hafar Al-Batin directed by Amir Chamkani. Free on-site inspection, Klindex diamond machines, and written warranty."
+  title="Marble & Tile Polishing Prices in Hafar Al-Batin | Expert Team"
+  description="Floor polishing from SAR 12/m² in Hafar Al-Batin. Expert team led by Amir Chamkani. Free on-site inspection with live 1 m² trial. Call +966539811299"
   lang="en"
+  canonical="https://jaliblaathafar.com/en/pricing/"
+  hreflangAr="https://jaliblaathafar.com/ar/pricing/"
+  hreflangEn="https://jaliblaathafar.com/en/pricing/"
   schemaJson={schema}
 >
   <PageHero
@@ -48,6 +72,39 @@ const schema = JSON.stringify({
 
   <TeamShowcase     lang="en" />
   <WorkflowDeepDive lang="en" />
+
+  <!-- ── Transparent Pricing Overview Section ── -->
+  <section class="py-20 bg-[#fcf9f2] border-t border-[#e5e2db]">
+    <div class="max-w-5xl mx-auto px-6 lg:px-12">
+      <div class="text-center mb-12">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-[#735b24] mb-3">Service Costs</p>
+        <h2 class="text-3xl lg:text-4xl font-bold text-[#001026] mb-4">Floor Polishing Prices in Hafar Al-Batin</h2>
+        <p class="text-[#44474e] max-w-2xl mx-auto">Prices are estimates and depend on material type, floor condition and project area. On-site inspection is 100% free.</p>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3">
+        <div class="bg-white rounded-2xl border border-[#e5e2db] p-7 text-center shadow-sm">
+          <div class="text-4xl font-bold text-[#001026] mb-1">12 – 20</div>
+          <div class="text-[#735b24] font-semibold mb-3">SAR / m²</div>
+          <h3 class="font-bold text-[#001026] mb-2">Ceramic & Porcelain Tiles</h3>
+          <p class="text-[#44474e] text-sm">Deep cleaning and polishing of standard ceramic and tile floors</p>
+        </div>
+        <div class="bg-[#001026] rounded-2xl border border-[#735b24]/30 p-7 text-center shadow-lg">
+          <div class="text-4xl font-bold text-[#ffdf9f] mb-1">20 – 30</div>
+          <div class="text-[#c8a96a] font-semibold mb-3">SAR / m²</div>
+          <h3 class="font-bold text-white mb-2">Natural Marble</h3>
+          <p class="text-white/70 text-sm">Italian crystal polishing for marble with mirror-shine restoration</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-[#e5e2db] p-7 text-center shadow-sm">
+          <div class="text-4xl font-bold text-[#001026] mb-1">25 – 35</div>
+          <div class="text-[#735b24] font-semibold mb-3">SAR / m²</div>
+          <h3 class="font-bold text-[#001026] mb-2">Terrazzo & Granite Grinding</h3>
+          <p class="text-[#44474e] text-sm">Diamond grinding and restoration of damaged stone surfaces</p>
+        </div>
+      </div>
+      <p class="text-center text-sm text-[#74777f] mt-8">* On-site inspection is free — call or WhatsApp for an accurate quote for your project.</p>
+    </div>
+  </section>
+
   <Districts        lang="en" />
   <FAQ              lang="en" />
   <ContactForm      lang="en" />

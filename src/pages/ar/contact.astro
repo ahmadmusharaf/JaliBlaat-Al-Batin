@@ -7,11 +7,72 @@ import MobileCTABar from '../../components/MobileCTABar.astro';
 import PageHero from '../../components/sections/PageHero.astro';
 import { SITE, sitePath, waLink } from '../../data/site';
 
-const title = 'رقم جلي بلاط حفرالباطن 0539811299 | شركة جلي بلاط بحفر الباطن معاينة مجانية';
-const description = 'رقم جلي بلاط حفرالباطن 0539811299. احصل على معاينة مجانية وفحص لأرضيات منزلك أو فيلتك في جميع أحياء حفر الباطن. اتصال فوري وواتساب 0539811299.';
+const title = 'تواصل مع جلي بلاط حفر الباطن | معاينة مجانية 0539811299';
+const description = 'تواصل مع فريق جلي وتلميع الأرضيات في حفر الباطن. معاينة مجانية في موقعك وعينة تجريبية حية. واتساب أو اتصال مباشر 0539811299';
+
+const schema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "الرئيسية",
+          "item": SITE.url + '/'
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "اتصل بنا",
+          "item": SITE.url + '/ar/contact/'
+        }
+      ]
+    },
+    {
+      "@type": "ContactPage",
+      "name": "تواصل مع جلي بلاط حفرالباطن",
+      "url": SITE.url + '/ar/contact/',
+      "mainEntity": {
+        "@type": "HomeAndConstructionBusiness",
+        "name": SITE.name,
+        "telephone": SITE.phone,
+        "email": SITE.email,
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": SITE.address.street,
+          "addressLocality": SITE.address.city,
+          "addressRegion": SITE.address.region,
+          "postalCode": SITE.address.zip,
+          "addressCountry": SITE.address.country
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": SITE.address.lat,
+          "longitude": SITE.address.lng
+        },
+        "openingHoursSpecification": [{
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Saturday","Sunday","Monday","Tuesday","Wednesday","Thursday","Friday"],
+          "opens": "07:00",
+          "closes": "23:00"
+        }]
+      }
+    }
+  ]
+});
 ---
 
-<BaseLayout {title} {description} lang="ar" canonical={SITE.url + '/ar/contact/'}>
+<BaseLayout
+  {title}
+  {description}
+  lang="ar"
+  canonical={SITE.url + '/ar/contact/'}
+  hreflangAr={SITE.url + '/ar/contact/'}
+  hreflangEn={SITE.url + '/en/contact/'}
+  schemaJson={schema}
+>
   <Header lang="ar" currentPage="contact" />
 
   <PageHero
@@ -186,7 +247,7 @@ const description = 'رقم جلي بلاط حفرالباطن 0539811299. اح�
 
 <script>
   const SHEET_URL = 'https://script.google.com/macros/s/AKfycbzRk6YmHJt29VD4W3Z7BD7A2yEsAxevOu4YL6Tyvnmhs_p_Qu6Uj9blIQtx4-e6XVZuSg/exec';
-  const WA_NUM   = '966500000000';
+  const WA_NUM   = '966539811299';
 
   const form       = document.getElementById('ar-contact-form')  as HTMLFormElement;
   const errBox     = document.getElementById('ar-cf-error')      as HTMLDivElement;

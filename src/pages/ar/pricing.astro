@@ -12,31 +12,55 @@ import { SITE }          from '../../data/site';
 
 const schema = JSON.stringify({
   "@context": "https://schema.org",
-  "@type": "HomeAndConstructionBusiness",
-  "name": "جلي بلاط حفرالباطن | فريق العمل والقيادة الميدانية",
-  "founder": {
-    "@type": "Person",
-    "name": "Amir Chamkani (عامر تشامكاني)",
-    "jobTitle": "Chief Executive Officer & Operations Director",
-    "telephone": SITE.phone
-  },
-  "telephone": SITE.phone,
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": SITE.address.street,
-    "addressLocality": SITE.address.city,
-    "addressRegion": SITE.address.region,
-    "addressCountry": SITE.address.country
-  },
-  "areaServed": SITE.districts.ar,
-  "description": "فريق عمل جلي وتلميع الرخام والبلاط بحفر الباطن بقيادة الأستاذ عامر تشامكاني. معاينة ميدانية مجانية، فحص نوع الحجر، وماكينات كلياندكس الإيطالية."
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "الرئيسية",
+          "item": SITE.url + '/'
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "الأسعار وفريق العمل",
+          "item": SITE.url + '/ar/pricing/'
+        }
+      ]
+    },
+    {
+      "@type": "HomeAndConstructionBusiness",
+      "name": "جلي بلاط حفرالباطن | أسعار وفريق العمل والقيادة الميدانية",
+      "founder": {
+        "@type": "Person",
+        "name": "Amir Chamkani (عامر تشامكاني)",
+        "jobTitle": "Chief Executive Officer & Operations Director",
+        "telephone": SITE.phone
+      },
+      "telephone": SITE.phone,
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": SITE.address.street,
+        "addressLocality": SITE.address.city,
+        "addressRegion": SITE.address.region,
+        "addressCountry": SITE.address.country
+      },
+      "areaServed": SITE.districts.ar,
+      "description": "فريق عمل جلي وتلميع الرخام والبلاط بحفر الباطن بقيادة الأستاذ عامر تشامكاني. أسعار تبدأ من 12 ريال/م²، معاينة ميدانية مجانية، فحص نوع الحجر، وماكينات كلياندكس الإيطالية."
+    }
+  ]
 });
 ---
 
 <PageLayout
-  title="معلم جلي بلاط حفرالباطن 0539811299 | فريق العمل والخبرة الميدانية بحفر الباطن"
-  description="رقم معلم وشركة جلي بلاط حفرالباطن 0539811299. فحص نوع الحجر، معاينة مجانية وعينة حية 1 م² وضمان مكتوب. اتصل الآن 0539811299."
+  title="أسعار جلي الرخام والبلاط بحفر الباطن | فريق خبراء معتمدون"
+  description="أسعار جلي الرخام والبلاط بحفر الباطن من 12 ريال/م². فريق معتمد بقيادة عامر تشامكاني. معاينة مجانية وعينة حية. اتصل 0539811299"
   lang="ar"
+  canonical="https://jaliblaathafar.com/ar/pricing/"
+  hreflangAr="https://jaliblaathafar.com/ar/pricing/"
+  hreflangEn="https://jaliblaathafar.com/en/pricing/"
   schemaJson={schema}
 >
   <PageHero
@@ -48,6 +72,42 @@ const schema = JSON.stringify({
 
   <TeamShowcase     lang="ar" />
   <WorkflowDeepDive lang="ar" />
+
+  <!-- ── Transparent Pricing Overview Section ── -->
+  <section class="py-20 bg-[#fcf9f2] border-t border-[#e5e2db]">
+    <div class="max-w-5xl mx-auto px-6 lg:px-12">
+      <div class="text-center mb-12">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-[#735b24] mb-3">تكاليف الخدمة</p>
+        <h2 class="text-3xl lg:text-4xl font-bold text-[#001026] mb-4">أسعار جلي الأرضيات بحفر الباطن</h2>
+        <p class="text-[#44474e] max-w-2xl mx-auto">الأسعار تقديرية وتعتمد على نوع المادة وحالة الأرضية ومساحة المشروع. المعاينة الميدانية مجانية 100%.</p>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3">
+        <!-- Card 1 -->
+        <div class="bg-white rounded-2xl border border-[#e5e2db] p-7 text-center shadow-sm">
+          <div class="text-4xl font-bold text-[#001026] mb-1">12 – 20</div>
+          <div class="text-[#735b24] font-semibold mb-3">ريال / م²</div>
+          <h3 class="font-bold text-[#001026] mb-2">جلي السيراميك والبورسلان</h3>
+          <p class="text-[#44474e] text-sm">تنظيف عميق وتلميع البلاط العادي والسيراميك</p>
+        </div>
+        <!-- Card 2 -->
+        <div class="bg-[#001026] rounded-2xl border border-[#735b24]/30 p-7 text-center shadow-lg">
+          <div class="text-4xl font-bold text-[#ffdf9f] mb-1">20 – 30</div>
+          <div class="text-[#c8a96a] font-semibold mb-3">ريال / م²</div>
+          <h3 class="font-bold text-white mb-2">جلي الرخام الطبيعي</h3>
+          <p class="text-white/70 text-sm">جلي كريستالي إيطالي للرخام مع استعادة اللمعة المرآتية</p>
+        </div>
+        <!-- Card 3 -->
+        <div class="bg-white rounded-2xl border border-[#e5e2db] p-7 text-center shadow-sm">
+          <div class="text-4xl font-bold text-[#001026] mb-1">25 – 35</div>
+          <div class="text-[#735b24] font-semibold mb-3">ريال / م²</div>
+          <h3 class="font-bold text-[#001026] mb-2">طحن وترميم التيرازو والجرانيت</h3>
+          <p class="text-[#44474e] text-sm">طحن ماسي متخصص وترميم الأسطح التالفة</p>
+        </div>
+      </div>
+      <p class="text-center text-sm text-[#74777f] mt-8">* المعاينة الميدانية مجانية — اتصل أو تواصل عبر واتساب للحصول على عرض سعر دقيق لمشروعك.</p>
+    </div>
+  </section>
+
   <Districts        lang="ar" />
   <FAQ              lang="ar" />
   <ContactForm      lang="ar" />

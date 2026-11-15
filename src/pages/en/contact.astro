@@ -7,11 +7,72 @@ import MobileCTABar from '../../components/MobileCTABar.astro';
 import PageHero from '../../components/sections/PageHero.astro';
 import { SITE, sitePath, waLink } from '../../data/site';
 
-const title = '0539811299 Contact Tile & Marble Polishing in Hafar Al-Batin';
-const description = '0539811299 Contact our stone restoration team in Hafar Al-Batin. Free on-site inspection, scratch assessment, and instant quote across all districts.';
+const title = 'Contact Hafar Al-Batin Floor Polishing | Free Inspection';
+const description = 'Contact our marble and tile polishing team in Hafar Al-Batin. Free on-site inspection and live 1 m² trial. WhatsApp or direct call +966539811299';
+
+const schema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": SITE.url + '/en/'
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Contact",
+          "item": SITE.url + '/en/contact/'
+        }
+      ]
+    },
+    {
+      "@type": "ContactPage",
+      "name": "Contact JaliBlaat Al Batin",
+      "url": SITE.url + '/en/contact/',
+      "mainEntity": {
+        "@type": "HomeAndConstructionBusiness",
+        "name": SITE.nameEn,
+        "telephone": SITE.phone,
+        "email": SITE.email,
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "King Faisal Road",
+          "addressLocality": "Hafar Al-Batin",
+          "addressRegion": "Eastern Province",
+          "postalCode": SITE.address.zip,
+          "addressCountry": "SA"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": SITE.address.lat,
+          "longitude": SITE.address.lng
+        },
+        "openingHoursSpecification": [{
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Saturday","Sunday","Monday","Tuesday","Wednesday","Thursday","Friday"],
+          "opens": "07:00",
+          "closes": "23:00"
+        }]
+      }
+    }
+  ]
+});
 ---
 
-<BaseLayout {title} {description} lang="en" canonical={SITE.url + '/en/contact/'}>
+<BaseLayout
+  {title}
+  {description}
+  lang="en"
+  canonical={SITE.url + '/en/contact/'}
+  hreflangAr={SITE.url + '/ar/contact/'}
+  hreflangEn={SITE.url + '/en/contact/'}
+  schemaJson={schema}
+>
   <Header lang="en" currentPage="contact" />
 
   <PageHero
@@ -240,7 +301,7 @@ const description = '0539811299 Contact our stone restoration team in Hafar Al-B
 
 <script>
   const SHEET_URL = 'https://script.google.com/macros/s/AKfycbzRk6YmHJt29VD4W3Z7BD7A2yEsAxevOu4YL6Tyvnmhs_p_Qu6Uj9blIQtx4-e6XVZuSg/exec';
-  const WA_NUM   = '966500000000';
+  const WA_NUM   = '966539811299';
 
   const form       = document.getElementById('contact-form')  as HTMLFormElement;
   const errBox     = document.getElementById('cf-error')      as HTMLDivElement;

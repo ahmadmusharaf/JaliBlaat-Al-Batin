@@ -34,10 +34,10 @@ const isAr = lang === 'ar';
         <h1 class="text-4xl lg:text-5xl font-bold text-[#001026] tracking-tight leading-tight">
           {isAr
             ? <>
-                <span class="block text-[#001026] notranslate" translate="no">جلي بلاط حفرالباطن</span>
-                <span class="text-2xl lg:text-3xl text-[#735b24] font-semibold block mt-1">شركة جلي وتلميع رخام وبلاط بحفر الباطن</span>
+                <span class="block text-[#001026]">جلي وتلميع أرضيات الرخام والبلاط بحفر الباطن</span>
+                <span class="text-2xl lg:text-3xl text-[#735b24] font-semibold block mt-1">شركة ومعلم جلي بلاط حفرالباطن معتمد</span>
               </>
-            : <>Tile Polishing in Hafar Al&#8209;Batin<br /><span class="text-[#735b24]">Luxury Marble & Floor Restoration</span></>}
+            : <>Marble & Floor Polishing in Hafar Al&#8209;Batin<br /><span class="text-[#735b24]">Luxury Stone & Tile Restoration</span></>}
         </h1>
 
         <!-- Subtitle -->
@@ -79,11 +79,12 @@ const isAr = lang === 'ar';
             <img
               src="/images/client/villa-hall.jpg"
               alt={isAr
-                ? 'أرضية رخام إيطالي فاخر مجلوّة وملمّعة في فيلا بحفر الباطن'
-                : 'Luxury Italian marble floor polished to mirror finish in Hafar Al-Batin villa'}
+                ? 'جلي وتلميع أرضية رخام في فيلا بحفر الباطن'
+                : 'Luxury marble floor polishing in Hafar Al-Batin villa'}
               class="w-full h-full object-cover"
               width="600" height="420"
               loading="eager"
+              fetchpriority="high"
             />
             <!-- Subtle bottom shadow gradient for contrast on the badge -->
             <div class="absolute inset-0 bg-gradient-to-t from-[#001026]/50 via-transparent to-transparent pointer-events-none"></div>

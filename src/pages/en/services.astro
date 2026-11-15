@@ -8,8 +8,8 @@ import PageHero from '../../components/sections/PageHero.astro';
 import { SITE, sitePath } from '../../data/site';
 
 const lang = 'en';
-const title = '0539811299 Tile & Marble Polishing Services in Hafar Al-Batin';
-const description = '0539811299 Professional marble polishing, tile restoration, terrazzo grinding, and granite sealing in Hafar Al-Batin. Italian diamond technology & written warranty.';
+const title = 'Marble & Tile Polishing Services in Hafar Al-Batin | Klindex';
+const description = '6 specialist floor restoration services: marble, ceramic, terrazzo, granite, marble sinks & villa halls. Italian Klindex machines. All Hafar Al-Batin districts. Call +966539811299';
 
 const services = [
   {
@@ -79,9 +79,64 @@ const services = [
     duration: '1–2 days per 100 m²',
   },
 ];
+
+const schema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": SITE.url + '/en/'
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Services",
+          "item": SITE.url + '/en/services/'
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "name": "Marble & Floor Polishing Services in Hafar Al-Batin",
+      "url": SITE.url + '/en/services/',
+      "itemListElement": services.map((svc, i) => ({
+        "@type": "ListItem",
+        "position": i + 1,
+        "item": {
+          "@type": "Service",
+          "name": svc.name,
+          "description": svc.desc,
+          "provider": {
+            "@type": "HomeAndConstructionBusiness",
+            "name": SITE.nameEn,
+            "telephone": SITE.phone,
+            "url": SITE.url + '/en/'
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Hafar Al-Batin"
+          }
+        }
+      }))
+    }
+  ]
+});
 ---
 
-<BaseLayout {title} {description} lang="en" canonical={SITE.url + '/en/services/'}>
+<BaseLayout
+  {title}
+  {description}
+  lang="en"
+  canonical={SITE.url + '/en/services/'}
+  hreflangAr={SITE.url + '/ar/services/'}
+  hreflangEn={SITE.url + '/en/services/'}
+  schemaJson={schema}
+>
   <Header lang="en" currentPage="services" />
 
   <PageHero
@@ -117,6 +172,8 @@ const services = [
                 <img
                   src={svc.image}
                   alt={svc.name}
+                  width="800"
+                  height="600"
                   loading="lazy"
                   class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 ease-out"
                 />

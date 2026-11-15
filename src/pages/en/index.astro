@@ -15,47 +15,128 @@ import { SITE }    from '../../data/site';
 
 const schema = JSON.stringify({
   "@context": "https://schema.org",
-  "@type": "HomeAndConstructionBusiness",
-  "name": "0539811299 Tile & Marble Polishing in Hafar Al-Batin | JaliBlaat Al Batin",
-  "alternateName": [
-    "جلي بلاط حفرالباطن",
-    "JaliBlaat Al Batin",
-    "JaliBlaat Al Batin Luxury Stoneworks",
-    "Tile & Marble Polishing Services in Hafar Al-Batin 0539811299"
-  ],
-  "url": `${SITE.url}/en/`,
-  "telephone": SITE.phone,
-  "image": `${SITE.url}/images/og-default.jpg`,
-  "priceRange": "$$",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "King Faisal Road",
-    "addressLocality": "Hafar Al-Batin",
-    "addressRegion": "Eastern Province",
-    "postalCode": SITE.address.zip,
-    "addressCountry": SITE.address.country
-  },
-  "geo": { "@type": "GeoCoordinates", "latitude": SITE.address.lat, "longitude": SITE.address.lng },
-  "areaServed": SITE.districts.en,
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "reviewCount": "164",
-    "bestRating": "5",
-    "worstRating": "1"
-  },
-  "openingHoursSpecification": [{
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": ["Saturday","Sunday","Monday","Tuesday","Wednesday","Thursday","Friday"],
-    "opens": "07:00", "closes": "23:00"
-  }]
+  "@graph": [
+    {
+      "@type": "HomeAndConstructionBusiness",
+      "@id": `${SITE.url}/en/#business`,
+      "name": "JaliBlaat Al Batin | Marble & Floor Polishing",
+      "alternateName": [
+        "جلي بلاط حفرالباطن",
+        "JaliBlaat Al Batin",
+        "JaliBlaat Al Batin Luxury Stoneworks",
+        "Tile & Marble Polishing Services in Hafar Al-Batin"
+      ],
+      "url": `${SITE.url}/en/`,
+      "telephone": SITE.phone,
+      "image": `${SITE.url}/images/og-default.jpg`,
+      "priceRange": "$$",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "King Faisal Road",
+        "addressLocality": "Hafar Al-Batin",
+        "addressRegion": "Eastern Province",
+        "postalCode": SITE.address.zip,
+        "addressCountry": SITE.address.country
+      },
+      "geo": { "@type": "GeoCoordinates", "latitude": SITE.address.lat, "longitude": SITE.address.lng },
+      "areaServed": SITE.districts.en.map(d => ({
+        "@type": "AdministrativeArea",
+        "name": `${d}, Hafar Al-Batin`
+      })),
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "reviewCount": "164",
+        "bestRating": "5",
+        "worstRating": "1"
+      },
+      "openingHoursSpecification": [{
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Saturday","Sunday","Monday","Tuesday","Wednesday","Thursday","Friday"],
+        "opens": "07:00", "closes": "23:00"
+      }]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE.url}/en/#faq`,
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much does tile and marble polishing cost in Hafar Al-Batin?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Marble and tile polishing ranges from 12 to 35 SAR per m², depending on the material type (marble, porcelain, regular tile), floor condition, and project size. The inspection is completely free."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the polishing process damage furniture or the floor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Absolutely not. We use Italian Klindex machines with instant water suction that prevents any dust or excess moisture. In most cases we don't require furniture removal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What's the difference between regular and crystal marble polishing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Regular polishing cleans and temporarily shines the surface, while crystal polishing uses crystallizer compound and heat to rebuild the calcium layer in marble — giving a true mirror shine lasting 5–10 years."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does polishing a full villa or apartment take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Duration depends on the area. A villa of 400 m² typically takes 2–3 working days. An average apartment (120 m²) is completed in 1–2 days."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you provide a warranty on the polishing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, we issue an official written warranty on polish quality and shine. The warranty covers execution defects — not natural wear from daily use."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the on-site inspection really 100% free in Hafar Al-Batin?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, 100% free — including a field visit and a 1 m² test sample so you see the result before agreeing to anything."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the tile and marble polishing process create dust inside the home?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not at all. We rely on Italian Klindex machines with a closed wet-grinding system and instant slurry suction, ensuring a 100% clean and dust-free execution."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What types of flooring do your polishing services cover in Hafar Al-Batin?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Our services cover natural marble of all varieties, ceramic tiles, porcelain, terrazzo, granite, marble vanity units, as well as large residential halls and commercial showrooms."
+          }
+        }
+      ]
+    }
+  ]
 });
 ---
 
 <PageLayout
-  title="0539811299 Tile & Marble Polishing in Hafar Al-Batin | JaliBlaat Al Batin"
-  description="Tile & Marble Polishing in Hafar Al-Batin 0539811299 | Italian diamond machines, crystal finish, free on-site inspection, written warranty. Call 0539811299 or WhatsApp now!"
+  title="Marble & Floor Polishing in Hafar Al-Batin | JaliBlaat"
+  description="Expert marble, tile and ceramic polishing in Hafar Al-Batin. Italian diamond machines, free inspection, written warranty. Call: +966539811299"
   lang="en"
+  canonical="https://jaliblaathafar.com/en/"
+  hreflangAr="https://jaliblaathafar.com/"
+  hreflangEn="https://jaliblaathafar.com/en/"
   schemaJson={schema}
 >
   <Hero        lang="en" />

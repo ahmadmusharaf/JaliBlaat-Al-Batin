@@ -7,8 +7,8 @@ import MobileCTABar from '../../components/MobileCTABar.astro';
 import PageHero from '../../components/sections/PageHero.astro';
 import { SITE, sitePath, waLink } from '../../data/site';
 
-const title = '0539811299 Tile & Marble Polishing Across All Hafar Al-Batin Districts';
-const description = '0539811299 Tile and marble polishing in Hafar Al-Batin covering 12 districts: Al-Aziziyah, Al-Khalidiyah, Al-Mohammadiyah, Al-Baladiyah, Abu Musa, and more.';
+const title = 'Floor Polishing Across All Hafar Al-Batin Districts | 12 Areas';
+const description = 'Marble and tile polishing across all 12 Hafar Al-Batin neighbourhoods: Al-Aziziyah, Al-Khalidiyah, Al-Rawdah and more. Free inspection. Call +966539811299';
 
 const districts = [
   {
@@ -99,32 +99,60 @@ const districts = [
 
 const schema = JSON.stringify({
   '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
-  name: SITE.nameEn,
-  url: SITE.url + '/en/',
-  telephone: SITE.phone,
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: SITE.address.street,
-    addressLocality: 'Hafar Al-Batin',
-    addressRegion: SITE.address.region,
-    postalCode: SITE.address.zip,
-    addressCountry: 'SA',
-  },
-  areaServed: SITE.districts.en.map(d => ({
-    '@type': 'City',
-    name: d + ', Hafar Al-Batin, Saudi Arabia',
-  })),
-  geo: {
-    '@type': 'GeoCoordinates',
-    latitude: SITE.address.lat,
-    longitude: SITE.address.lng,
-  },
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      'itemListElement': [
+        {
+          '@type': 'ListItem',
+          'position': 1,
+          'name': 'Home',
+          'item': SITE.url + '/en/'
+        },
+        {
+          '@type': 'ListItem',
+          'position': 2,
+          'name': 'Service Areas',
+          'item': SITE.url + '/en/service-areas/'
+        }
+      ]
+    },
+    {
+      '@type': 'LocalBusiness',
+      name: SITE.nameEn,
+      url: SITE.url + '/en/service-areas/',
+      telephone: SITE.phone,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: SITE.address.street,
+        addressLocality: 'Hafar Al-Batin',
+        addressRegion: SITE.address.region,
+        postalCode: SITE.address.zip,
+        addressCountry: 'SA',
+      },
+      areaServed: SITE.districts.en.map(d => ({
+        '@type': 'AdministrativeArea',
+        name: d + ', Hafar Al-Batin, Saudi Arabia',
+      })),
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: SITE.address.lat,
+        longitude: SITE.address.lng,
+      },
+    }
+  ]
 });
 ---
 
-<BaseLayout title={title} description={description} lang="en"
-  canonical={SITE.url + '/en/service-areas/'} schemaJson={schema}>
+<BaseLayout
+  title={title}
+  description={description}
+  lang="en"
+  canonical={SITE.url + '/en/service-areas/'}
+  hreflangAr={SITE.url + '/ar/service-areas/'}
+  hreflangEn={SITE.url + '/en/service-areas/'}
+  schemaJson={schema}
+>
   <Header lang="en" currentPage="areas" />
 
   <PageHero
@@ -331,7 +359,7 @@ const schema = JSON.stringify({
   const districtSel = document.getElementById('district-select') as HTMLSelectElement;
   const floorSel    = document.getElementById('floor-type-select') as HTMLSelectElement;
   const waBtn       = document.getElementById('wa-cta-btn') as HTMLAnchorElement;
-  const waNum       = '966500000000';
+  const waNum       = '966539811299';
 
   function updateWaLink() {
     const d = districtSel?.value;
