@@ -19,16 +19,11 @@ const schema = JSON.stringify({
     {
       "@type": "HomeAndConstructionBusiness",
       "@id": `${SITE.url}/#business`,
-      "name": "جلي بلاط حفرالباطن 0539811299 | JaliBlaat Al Batin",
+      "name": "جلي بلاط حفر الباطن | JaliBlaat Al Batin",
       "alternateName": [
-        "جلي بلاط حفرالباطن",
-        "جلي بلاط حفر الباطن",
-        "شركة جلي بلاط حفرالباطن",
         "مؤسسة جلي وتلميع الرخام والبلاط بحفر الباطن",
         "شركة جلي بلاط بحفر الباطن",
-        "معلم جلي بلاط حفرالباطن",
-        "معلم جلي رخام حفر الباطن 0539811299",
-        "رقم جلي بلاط حفرالباطن 0539811299"
+        "JaliBlaat Al Batin"
       ],
       "url": SITE.url,
       "telephone": SITE.phone,
@@ -47,21 +42,34 @@ const schema = JSON.stringify({
         "@type": "AdministrativeArea",
         "name": `حي ${d}، حفر الباطن`
       })),
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "reviewCount": "164",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
       "openingHoursSpecification": [{
         "@type": "OpeningHoursSpecification",
         "dayOfWeek": ["Saturday","Sunday","Monday","Tuesday","Wednesday","Thursday","Friday"],
         "opens": "07:00", "closes": "23:00"
       }],
+      "review": [
+        {
+          "@type": "Review",
+          "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+          "author": { "@type": "Person", "name": "محمد العتيبي" },
+          "reviewBody": "نتيجة الجلي فاقت توقعاتي تماماً! الأرضية أصبحت كالمرآة، والفريق كان محترفاً جداً وسريعاً. أنصح الجميع."
+        },
+        {
+          "@type": "Review",
+          "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+          "author": { "@type": "Person", "name": "سارة الحربي" },
+          "reviewBody": "كنت قلقة من الغبار لكن العمل كان نظيفاً 100%! حتى الستائر لم تتسخ. شكراً جزيلاً على الاحترافية."
+        },
+        {
+          "@type": "Review",
+          "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+          "author": { "@type": "Person", "name": "خالد الشمري" },
+          "reviewBody": "عملنا معهم في مشروع فيلا كبيرة (450 م²) وأنهوا العمل في يومين فقط بجودة عالية. ضمان مكتوب مطمئن."
+        }
+      ],
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
-        "name": "خدمات جلي بلاط حفرالباطن وتلميع الأرضيات",
+        "name": "خدمات جلي وتلميع الأرضيات بحفر الباطن",
         "itemListElement": [
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "جلي وتلميع الرخام الطبيعي بالكريستال والألماس بحفر الباطن" } },
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "جلي وتنظيف البلاط والسيراميك والبورسلان بحفرالباطن" } },

@@ -28,37 +28,9 @@ const mapQuery = isAr
   : 'Hafar+Al+Batin,+Eastern+Province,+Saudi+Arabia';
 
 const gmapsDirectUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Hafar Al Batin, Saudi Arabia');
-
-const localSeoSchema = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": isAr ? "جلي بلاط حفرالباطن 0539811299" : "Tile & Marble Polishing Hafar Al-Batin 0539811299",
-  "telephone": SITE.phone,
-  "url": SITE.url,
-  "priceRange": "$$",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": isAr ? "طريق الملك فيصل" : "King Faisal Road",
-    "addressLocality": isAr ? "حفر الباطن" : "Hafar Al-Batin",
-    "addressRegion": isAr ? "المنطقة الشرقية" : "Eastern Province",
-    "postalCode": "39921",
-    "addressCountry": "SA"
-  },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": 28.4342,
-    "longitude": 45.9636
-  },
-  "areaServed": districtsData.map(d => ({
-    "@type": "AdministrativeArea",
-    "name": isAr ? `حي ${d.ar}، حفر الباطن` : `${d.en}, Hafar Al-Batin`
-  }))
-});
 ---
 
 <section id="service-areas" class="w-full bg-[#f6f3ec] py-20 lg:py-28 relative">
-  <script type="application/ld+json" set:html={localSeoSchema} />
-
   <div class="max-w-7xl mx-auto px-6 lg:px-12">
 
     <!-- Section Header -->
@@ -68,11 +40,11 @@ const localSeoSchema = JSON.stringify({
         {isAr ? 'تغطية معتمدة لكافة أحياء حفر الباطن الـ ١٢' : 'Official Coverage for All 12 Hafar Al-Batin Districts'}
       </div>
       <h2 class="text-3xl lg:text-4xl font-bold text-[#001026] tracking-tight mb-4">
-        {isAr ? 'تغطية خدمات جلي بلاط حفرالباطن في كافة الأحياء' : 'Serving Hafar Al-Batin Neighbourhoods'}
+        {isAr ? 'تغطية خدمات جلي البلاط والرخام في كافة الأحياء' : 'Serving Hafar Al-Batin Neighbourhoods'}
       </h2>
       <p class="text-lg text-[#44474e] max-w-2xl mx-auto">
         {isAr
-          ? 'فريق جلي بلاط حفرالباطن جاهز للوصول إلى أي حي داخل حفر الباطن خلال ساعتين مع معاينة وفحص مجاني وضمان معتمد.'
+          ? 'فريقنا المتخصص جاهز للوصول إلى أي حي داخل حفر الباطن خلال ساعتين مع معاينة وفحص مجاني وضمان معتمد.'
           : 'Our mobile team is equipped to reach any neighbourhood within Hafar Al-Batin within 2 hours maximum with free on-site inspection.'}
       </p>
     </div>

@@ -43,18 +43,31 @@ const schema = JSON.stringify({
         "@type": "AdministrativeArea",
         "name": `${d}, Hafar Al-Batin`
       })),
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "reviewCount": "164",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
       "openingHoursSpecification": [{
         "@type": "OpeningHoursSpecification",
         "dayOfWeek": ["Saturday","Sunday","Monday","Tuesday","Wednesday","Thursday","Friday"],
         "opens": "07:00", "closes": "23:00"
-      }]
+      }],
+      "review": [
+        {
+          "@type": "Review",
+          "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+          "author": { "@type": "Person", "name": "Mohammed Al-Otaibi" },
+          "reviewBody": "The polishing result exceeded my expectations! The floor looks like a mirror. The team was very professional and fast. Highly recommended."
+        },
+        {
+          "@type": "Review",
+          "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+          "author": { "@type": "Person", "name": "Sarah Al-Harbi" },
+          "reviewBody": "I was worried about dust but the work was 100% clean! Even the curtains didn't get dirty. Thank you for the professionalism."
+        },
+        {
+          "@type": "Review",
+          "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+          "author": { "@type": "Person", "name": "Khalid Al-Shammari" },
+          "reviewBody": "We worked with them on a large villa project (450 m²) — completed in just 2 days with high quality. The written warranty is reassuring."
+        }
+      ]
     },
     {
       "@type": "FAQPage",

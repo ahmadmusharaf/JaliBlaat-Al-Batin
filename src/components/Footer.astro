@@ -20,19 +20,19 @@ const isAr = lang === 'ar';
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center font-bold text-white text-sm">JB</div>
           <div>
-            <div class="font-bold text-white text-base notranslate" translate="no" dir="rtl">جلي بلاط حفرالباطن</div>
+            <div class="font-bold text-white text-base" dir="rtl">{isAr ? 'جلي بلاط حفر الباطن' : 'JaliBlaat Al Batin'}</div>
             <div class="text-[10px] text-[#ffdf9f] uppercase tracking-widest font-semibold">
-              {isAr ? '0539811299 · جلي وتلميع رخام وبلاط' : 'JaliBlaat Al Batin · Luxury Stoneworks'}
+              {isAr ? 'جلي وتلميع رخام وبلاط بحفر الباطن' : 'JaliBlaat Al Batin · Luxury Stoneworks'}
             </div>
           </div>
         </div>
-        <a href="https://jaliblaathafar.com" class="text-xs text-[#ffdf9f]/90 font-mono hover:text-[#ffdf9f] hover:underline flex items-center gap-1.5 w-fit notranslate" translate="no">
+        <a href="https://jaliblaathafar.com" class="text-xs text-[#ffdf9f]/90 font-mono hover:text-[#ffdf9f] hover:underline flex items-center gap-1.5 w-fit">
           <span class="material-symbols-outlined text-[15px] text-[#ffdf9f]">language</span>
           <span>jaliblaathafar.com</span>
         </a>
         <p class="text-sm text-white/65 leading-relaxed">
           {isAr
-            ? 'المؤسسة الرائدة المتخصصة في جلي بلاط حفرالباطن وتلميع الرخام، السيراميك، والبورسلان بأحدث مكائن كلياندكس الإيطالية وأقراص الألماس الكريستالية.'
+            ? 'المؤسسة الرائدة المتخصصة في جلي وتلميع الرخام، البلاط، السيراميك، والبورسلان بأحدث مكائن كلياندكس الإيطالية وأقراص الألماس الكريستالية بحفر الباطن.'
             : 'The leading tile & marble polishing specialist in Hafar Al-Batin, Eastern Province.'}
         </p>
         <div class="flex gap-3">
@@ -127,33 +127,6 @@ const isAr = lang === 'ar';
     </div>
   </div>
 
-  <!-- Local SEO Keyword Tags Ribbon -->
-  {isAr && (
-    <div class="border-t border-white/5 bg-[#000a18]/50 py-5">
-      <div class="max-w-7xl mx-auto px-6 lg:px-12">
-        <div class="flex flex-wrap items-center justify-center gap-2 text-[11px] text-white/50">
-          <span class="text-[#ffdf9f] font-bold notranslate" translate="no">كلمات البحث الشائعة:</span>
-          <span class="hover:text-white transition-colors cursor-default">جلي بلاط حفرالباطن</span>
-          <span>•</span>
-          <span class="hover:text-white transition-colors cursor-default">جلي بلاط حفر الباطن</span>
-          <span>•</span>
-          <span class="hover:text-white transition-colors cursor-default">شركة جلي بلاط بحفر الباطن</span>
-          <span>•</span>
-          <span class="hover:text-white transition-colors cursor-default">معلم جلي بلاط حفرالباطن</span>
-          <span>•</span>
-          <span class="hover:text-white transition-colors cursor-default">رقم جلي بلاط حفر الباطن 0539811299</span>
-          <span>•</span>
-          <span class="hover:text-white transition-colors cursor-default">جلي وتلميع رخام حفرالباطن</span>
-          <span>•</span>
-          <span class="hover:text-white transition-colors cursor-default">تنظيف وتلميع سيراميك حفر الباطن</span>
-          <span>•</span>
-          <span class="hover:text-white transition-colors cursor-default">اسعار جلي البلاط حفرالباطن</span>
-          <span>•</span>
-          <span class="hover:text-white transition-colors cursor-default">كلياندكس إيطالي</span>
-        </div>
-      </div>
-    </div>
-  )}
 
   <!-- Bottom bar -->
   <div class="border-t border-white/10 bg-[#000c1e]/70">
@@ -163,7 +136,7 @@ const isAr = lang === 'ar';
       <div class="flex flex-wrap items-center gap-2">
         <span>
           {isAr
-            ? `© ${new Date().getFullYear()} جلي بلاط حفرالباطن`
+            ? `© ${new Date().getFullYear()} جلي بلاط حفر الباطن`
             : `© ${new Date().getFullYear()} JaliBlaat Al Batin`}
         </span>
         <span class="opacity-30">•</span>

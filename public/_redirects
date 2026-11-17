@@ -1,3 +1,7 @@
+# Root language redirects
+/ar             /                   301
+/ar/            /                   301
+
 # Cloudflare Pages / Assets Redirects
 # https://developers.cloudflare.com/pages/configuration/redirects/
 

@@ -3,7 +3,7 @@
 // Replace PHONE_NUMBER and WA_NUMBER with the real values when ready.
 
 export const SITE = {
-  name:         'جلي بلاط حفرالباطن',
+  name:         'جلي بلاط حفر الباطن',
   nameEn:       'JaliBlaat Al Batin',
   tagline:      'خدمات جلي وتلميع الرخام والأرضيات — حفر الباطن',
   taglineEn:    'Luxury Marble & Floor Restoration — Hafar Al-Batin',

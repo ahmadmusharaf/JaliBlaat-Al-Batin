@@ -146,10 +146,15 @@ const isAr = lang === 'ar';
 <script define:vars={{ waNumber: SITE.waNumber, isAr: lang === 'ar' }}>
   document.getElementById('wa-form')?.addEventListener('submit', (e) => {
     e.preventDefault();
-    const name     = (document.getElementById('f-name') as HTMLInputElement)?.value.trim() || (isAr ? 'عميل' : 'Customer');
-    const type     = (document.getElementById('f-type') as HTMLSelectElement)?.value || '';
-    const area     = (document.getElementById('f-area') as HTMLInputElement)?.value.trim() || '';
-    const district = (document.getElementById('f-district') as HTMLInputElement)?.value.trim() || '';
+    const nameEl = document.getElementById('f-name');
+    const typeEl = document.getElementById('f-type');
+    const areaEl = document.getElementById('f-area');
+    const distEl = document.getElementById('f-district');
+
+    const name     = (nameEl && 'value' in nameEl ? nameEl.value.trim() : '') || (isAr ? 'عميل' : 'Customer');
+    const type     = (typeEl && 'value' in typeEl ? typeEl.value : '') || '';
+    const area     = (areaEl && 'value' in areaEl ? areaEl.value.trim() : '') || '';
+    const district = (distEl && 'value' in distEl ? distEl.value.trim() : '') || '';
 
     const msg = isAr
       ? `السلام عليكم،\nاسمي: ${name}\nنوع الأرضية: ${type}\nالمساحة: ${area} م²\nالحي: ${district}\nأرغب في الاستفسار عن خدمة جلي الأرضيات في حفر الباطن.`
