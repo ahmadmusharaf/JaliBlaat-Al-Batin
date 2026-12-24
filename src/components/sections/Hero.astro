@@ -83,6 +83,16 @@ const isAr = lang === 'ar';
             <span>{isAr ? 'شاهد أعمالنا على تيك توك' : 'Watch on TikTok'}</span>
             <span dir="ltr" class="opacity-65 font-['Inter'] hidden sm:inline">{SITE.tiktokHandle}</span>
           </a>
+
+          <a href={SITE.harajUrl}
+             target="_blank"
+             rel="me noopener noreferrer"
+             aria-label={isAr ? 'حسابنا الموثق على حراج' : 'Our Official Haraj Profile'}
+             class="inline-flex items-center gap-2 bg-white hover:bg-[#1073c0] text-[#001026] hover:text-white border border-[#e5e2db] hover:border-[#1073c0] transition-all duration-200 px-3.5 py-2 rounded-full text-xs font-bold shadow-sm group">
+            <span class="material-symbols-outlined text-[16px] text-[#1073c0] group-hover:text-white transition-colors">storefront</span>
+            <span>{isAr ? 'حسابنا على حراج' : 'Haraj Profile'}</span>
+            <span class="opacity-65 hidden sm:inline" dir="rtl">{SITE.harajHandle}</span>
+          </a>
         </div>
       </div>
 

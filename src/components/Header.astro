@@ -85,14 +85,24 @@ const switchLang = isAr ? { href: sitePath('/en/'), label: 'English' } : { href:
     </div>
   </div>
 
-  <!-- ── Mobile contact + language bar ── -->
+  <!-- ── Mobile sticky TikTok + language bar ── -->
   <div class="md:hidden bg-[#0b2545] text-white border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 h-9 flex items-center justify-between gap-3 text-[11px] font-semibold font-['Inter']">
-      <a href={`tel:${SITE.phone}`} dir="ltr" class="inline-flex min-w-0 items-center gap-1.5 text-[#ffdf9f] hover:text-white transition-colors">
-        <span class="material-symbols-outlined text-[15px]">call</span>
-        <span class="truncate">{isAr ? 'اتصل بنا' : 'Call us'} · {SITE.phoneDisplay}</span>
+    <div class="max-w-7xl mx-auto px-3 h-12 flex items-center justify-between gap-2.5 font-['Inter']">
+      <a href={SITE.tiktokUrl}
+         target="_blank"
+         rel="me noopener noreferrer"
+         aria-label={isAr ? 'تابع حسابنا على تيك توك' : 'Follow our TikTok account'}
+         class="flex-1 min-w-0 inline-flex items-center justify-center gap-2 bg-[#010101] hover:bg-[#161823] active:scale-[0.98] text-white px-3.5 py-2 rounded-full border border-[#25F4EE]/45 shadow-[0_2px_10px_rgba(254,44,85,0.25)] transition-all">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-5 h-5 shrink-0" aria-hidden="true">
+          <path fill="#25F4EE" d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z" transform="translate(-0.6 -0.4)" />
+          <path fill="#FE2C55" d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z" transform="translate(0.6 0.4)" />
+          <path fill="#ffffff" d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z" />
+        </svg>
+        <span class="truncate text-xs font-bold tracking-wide">
+          {isAr ? 'تيك توك · ' : 'TikTok · '}<span dir="ltr" class="font-semibold text-[#25F4EE]">{SITE.tiktokHandle}</span>
+        </span>
       </a>
-      <a href={switchLang.href} class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#ffdf9f]/40 px-2.5 py-1 text-[#ffdf9f] hover:bg-white/10 transition-colors">
+      <a href={switchLang.href} class="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#ffdf9f]/40 px-2.5 py-1.5 text-[11px] font-semibold text-[#ffdf9f] hover:bg-white/10 transition-colors">
         <span aria-hidden="true">🌐</span>
         <span>{switchLang.label}</span>
       </a>

@@ -44,8 +44,8 @@ const {
 >
   <Header lang={lang} />
 
-  <!-- Main content pushed below sticky header (top-bar 40px + nav 80px = 120px) -->
-  <main class="flex-1 pt-30">
+  <!-- Main content pushed below sticky header (mobile: 48px + 80px = 128px, desktop: 40px + 80px = 120px) -->
+  <main class="flex-1 pt-[128px] md:pt-30">
     <slot />
   </main>
 
