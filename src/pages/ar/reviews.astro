@@ -1,0 +1,56 @@
+---
+// src/pages/ar/reviews.astro — صفحة آراء العملاء وتقييماتهم
+import PageLayout from '../../layouts/PageLayout.astro';
+import PageHero from '../../components/sections/PageHero.astro';
+import Testimonials from '../../components/sections/Testimonials.astro';
+import ContactForm from '../../components/sections/ContactForm.astro';
+import { SITE } from '../../data/site';
+
+const schema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "الرئيسية", "item": SITE.url + '/' },
+        { "@type": "ListItem", "position": 2, "name": "آراء العملاء", "item": SITE.url + '/ar/reviews/' }
+      ]
+    },
+    {
+      "@type": "HomeAndConstructionBusiness",
+      "@id": `${SITE.url}/#business`,
+      "name": "جلي بلاط حفر الباطن | JaliBlaat Al Batin",
+      "url": SITE.url,
+      "telephone": SITE.phone,
+      "sameAs": [SITE.harajUrl, SITE.tiktokUrl],
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5.0",
+        "reviewCount": "3",
+        "bestRating": "5",
+        "worstRating": "1"
+      }
+    }
+  ]
+});
+---
+
+<PageLayout
+  title="آراء وتقييمات العملاء | جلي بلاط حفر الباطن"
+  description="اطّلع على آراء وتقييمات عملائنا في حفر الباطن وشاركنا تجربتك مع خدمات جلي وتلميع الرخام والبلاط عبر الموقع أو خرائط جوجل وحراج."
+  lang="ar"
+  canonical="https://jaliblaathafar.com/ar/reviews/"
+  hreflangAr="https://jaliblaathafar.com/ar/reviews/"
+  hreflangEn="https://jaliblaathafar.com/en/reviews/"
+  schemaJson={schema}
+>
+  <PageHero
+    lang="ar"
+    badge="تقييمات حقيقية وموثقة"
+    title="آراء وتقييمات عملائنا في حفر الباطن"
+    subtitle="ثقة عملائنا هي سر تميزنا. تصفّح تجارب العملاء السابقين أو أضف تقييمك وملاحظاتك مباشرة عبر النموذج أو عبر خرائط جوجل وحسابنا في حراج."
+  />
+
+  <Testimonials lang="ar" showFullPageLink={false} />
+  <ContactForm lang="ar" />
+</PageLayout>

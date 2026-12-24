@@ -20,6 +20,8 @@ export const SITE = {
   waNumber:     '966539811299',           // WhatsApp number (no +)
   harajUrl:     'https://haraj.com.sa/users/%D8%AC%D9%84%D9%8A%20%D8%A8%D9%84%D8%A7%D8%B7%20%D8%AD%D9%81%D8%B1%D8%A7%D9%84%D8%A8%D8%A7%D8%B7%D9%86/',
   harajHandle:  'جلي بلاط حفرالباطن',
+  // Replace with your direct Google Business Profile "Ask for reviews" URL when ready:
+  googleReviewUrl: 'https://www.google.com/maps/search/?api=1&query=Hafar+Al+Batin,+Saudi+Arabia',
   tiktokUrl:    'https://www.tiktok.com/@tilecleaningservices',
   tiktokHandle: '@tilecleaningservices',
   waMessageAr:  'السلام عليكم، أرغب في الاستفسار عن خدمة جلي الأرضيات في حفر الباطن',

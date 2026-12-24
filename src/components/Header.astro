@@ -8,8 +8,24 @@ export interface Props {
   currentPage?: string;
 }
 
-const { lang = 'ar', currentPage = 'home' } = Astro.props;
+const { lang = 'ar', currentPage } = Astro.props;
 const isAr = lang === 'ar';
+
+const path = Astro.url.pathname;
+const inferredPage = path.includes('/services')
+  ? 'services'
+  : path.includes('/our-work')
+    ? 'our-work'
+    : path.includes('/pricing')
+      ? 'pricing'
+      : path.includes('/reviews')
+        ? 'reviews'
+        : path.includes('/service-areas')
+          ? 'areas'
+          : path.includes('/contact')
+            ? 'contact'
+            : 'home';
+const activePage = currentPage ?? inferredPage;
 
 const navLinks = isAr
   ? [
@@ -17,6 +33,7 @@ const navLinks = isAr
       { href: sitePath('/ar/services/'),      label: 'خدماتنا',        key: 'services' },
       { href: sitePath('/ar/our-work/'),      label: 'أعمالنا',         key: 'our-work' },
       { href: sitePath('/ar/pricing/'),       label: 'فريقنا وطريقة عملنا', key: 'pricing' },
+      { href: sitePath('/ar/reviews/'),       label: 'آراء العملاء',   key: 'reviews' },
       { href: sitePath('/ar/service-areas/'), label: 'مناطق الخدمة',  key: 'areas' },
       { href: sitePath('/ar/contact/'),       label: 'اتصل بنا',       key: 'contact' },
     ]
@@ -25,6 +42,7 @@ const navLinks = isAr
       { href: sitePath('/en/services/'),      label: 'Services',      key: 'services' },
       { href: sitePath('/en/our-work/'),      label: 'Our Work',      key: 'our-work' },
       { href: sitePath('/en/pricing/'),       label: 'Team & Workflow', key: 'pricing' },
+      { href: sitePath('/en/reviews/'),       label: 'Reviews',       key: 'reviews' },
       { href: sitePath('/en/service-areas/'), label: 'Service Areas', key: 'areas' },
       { href: sitePath('/en/contact/'),       label: 'Contact',       key: 'contact' },
     ];
@@ -129,11 +147,11 @@ const switchLang = isAr ? { href: sitePath('/en/'), label: 'English' } : { href:
       </a>
 
       <!-- Desktop nav -->
-      <nav class="hidden xl:flex items-center gap-1 text-sm font-semibold font-['Inter']">
+      <nav class="hidden xl:flex items-center gap-0.5 text-[13px] font-semibold font-['Inter'] shrink-0">
         {navLinks.map(link => (
           <a href={link.href}
-             class={`px-3 py-2 rounded-lg transition-all border-b-2 ${
-               currentPage === link.key
+             class={`px-2.5 py-2 rounded-lg whitespace-nowrap transition-all border-b-2 ${
+               activePage === link.key
                  ? 'text-[#001026] border-[#735b24] bg-[#f6f3ec]'
                  : 'text-[#44474e] border-transparent hover:text-[#001026] hover:border-[#735b24] hover:bg-[#f6f3ec]'
              }`}>
@@ -173,7 +191,7 @@ const switchLang = isAr ? { href: sitePath('/en/'), label: 'English' } : { href:
       {navLinks.map(link => (
         <a href={link.href}
            class={`py-3 px-3 rounded-lg text-sm font-semibold border-b border-[#e5e2db]/40 transition-colors ${
-             currentPage === link.key
+             activePage === link.key
                ? 'text-[#001026] bg-[#f0eee7]'
                : 'text-[#44474e] hover:text-[#001026] hover:bg-[#f6f3ec]'
            }`}>

@@ -1,0 +1,56 @@
+---
+// src/pages/en/reviews.astro — English Client Reviews & Feedback Page
+import PageLayout from '../../layouts/PageLayout.astro';
+import PageHero from '../../components/sections/PageHero.astro';
+import Testimonials from '../../components/sections/Testimonials.astro';
+import ContactForm from '../../components/sections/ContactForm.astro';
+import { SITE } from '../../data/site';
+
+const schema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": SITE.url + '/en/' },
+        { "@type": "ListItem", "position": 2, "name": "Reviews", "item": SITE.url + '/en/reviews/' }
+      ]
+    },
+    {
+      "@type": "HomeAndConstructionBusiness",
+      "@id": `${SITE.url}/en/#business`,
+      "name": "JaliBlaat Al Batin | Marble & Floor Polishing",
+      "url": `${SITE.url}/en/`,
+      "telephone": SITE.phone,
+      "sameAs": [SITE.harajUrl, SITE.tiktokUrl],
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5.0",
+        "reviewCount": "3",
+        "bestRating": "5",
+        "worstRating": "1"
+      }
+    }
+  ]
+});
+---
+
+<PageLayout
+  title="Client Reviews & Feedback | JaliBlaat Al Batin"
+  description="Read real customer reviews from Hafar Al-Batin and share your feedback on our marble and tile polishing services directly on our site, Google Maps, or Haraj."
+  lang="en"
+  canonical="https://jaliblaathafar.com/en/reviews/"
+  hreflangAr="https://jaliblaathafar.com/ar/reviews/"
+  hreflangEn="https://jaliblaathafar.com/en/reviews/"
+  schemaJson={schema}
+>
+  <PageHero
+    lang="en"
+    badge="Verified Customer Feedback"
+    title="Client Reviews & Feedback in Hafar Al-Batin"
+    subtitle="Client trust drives everything we do. Browse experiences from local homeowners and businesses, or leave your review below, on Google Maps, or on Haraj."
+  />
+
+  <Testimonials lang="en" showFullPageLink={false} />
+  <ContactForm lang="en" />
+</PageLayout>

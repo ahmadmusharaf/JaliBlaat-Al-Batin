@@ -1,51 +1,162 @@
 ---
 // src/components/sections/Testimonials.astro
-export interface Props { lang?: 'ar' | 'en'; }
-const { lang = 'ar' } = Astro.props;
+// Client reviews grid, Google/Haraj review buttons, and interactive WhatsApp review form
+import { SITE, sitePath } from '../../data/site';
+
+export interface Props {
+  lang?: 'ar' | 'en';
+  showFullPageLink?: boolean;
+}
+const { lang = 'ar', showFullPageLink = true } = Astro.props;
 const isAr = lang === 'ar';
 
 const reviews = [
-  { stars: 5, district_ar: 'حي العزيزية', district_en: 'Al-Aziziyah',
-    name_ar: 'محمد العتيبي',  name_en: 'Mohammed Al-Otaibi',
+  {
+    stars: 5,
+    district_ar: 'حي العزيزية',
+    district_en: 'Al-Aziziyah',
+    name_ar: 'محمد العتيبي',
+    name_en: 'Mohammed Al-Otaibi',
+    service_ar: 'جلي وتلميع رخام',
+    service_en: 'Marble Polishing',
     ar: 'نتيجة الجلي فاقت توقعاتي تماماً! الأرضية أصبحت كالمرآة، والفريق كان محترفاً جداً وسريعاً. أنصح الجميع.',
-    en: 'The polishing result exceeded my expectations! The floor looks like a mirror. The team was very professional and fast. Highly recommended.' },
-  { stars: 5, district_ar: 'حي الخالدية', district_en: 'Al-Khalidiyah',
-    name_ar: 'سارة الحربي',   name_en: 'Sarah Al-Harbi',
+    en: 'The polishing result exceeded my expectations! The floor looks like a mirror. The team was very professional and fast. Highly recommended.',
+  },
+  {
+    stars: 5,
+    district_ar: 'حي الخالدية',
+    district_en: 'Al-Khalidiyah',
+    name_ar: 'سارة الحربي',
+    name_en: 'Sarah Al-Harbi',
+    service_ar: 'تنظيف وجلي بلاط',
+    service_en: 'Tile Cleaning & Polishing',
     ar: 'كنت قلقة من الغبار لكن العمل كان نظيفاً 100%! حتى الستائر لم تتسخ. شكراً جزيلاً على الاحترافية.',
-    en: 'I was worried about dust but the work was 100% clean! Even the curtains didn\'t get dirty. Thank you for the professionalism.' },
-  { stars: 5, district_ar: 'حي المحمدية', district_en: 'Al-Muhammadiyah',
-    name_ar: 'خالد الشمري',   name_en: 'Khalid Al-Shammari',
+    en: "I was worried about dust but the work was 100% clean! Even the curtains didn't get dirty. Thank you for the professionalism.",
+  },
+  {
+    stars: 5,
+    district_ar: 'حي المحمدية',
+    district_en: 'Al-Muhammadiyah',
+    name_ar: 'خالد الشمري',
+    name_en: 'Khalid Al-Shammari',
+    service_ar: 'جلي فيلا كبيرة (450 م²)',
+    service_en: 'Large Villa Project (450 m²)',
     ar: 'عملنا معهم في مشروع فيلا كبيرة (450 م²) وأنهوا العمل في يومين فقط بجودة عالية. ضمان مكتوب مطمئن.',
-    en: 'We worked with them on a large villa project (450 m²) — completed in just 2 days with high quality. The written warranty is reassuring.' },
+    en: 'We worked with them on a large villa project (450 m²) — completed in just 2 days with high quality. The written warranty is reassuring.',
+  },
 ];
+
+const districts = isAr ? SITE.districts.ar : SITE.districts.en;
+const services = isAr
+  ? ['جلي وتلميع رخام طبيعي', 'جلي وتلميع بلاط وسيراميك', 'تنظيف بورسلان وفواصل', 'طحن وترميم تيرازو', 'جلي جرانيت ومغاسل', 'أخرى']
+  : ['Natural Marble Polishing', 'Tile & Ceramic Polishing', 'Porcelain & Grout Cleaning', 'Terrazzo Grinding', 'Granite & Sinks Restoration', 'Other'];
+
+const starSvgPath = 'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z';
+const reviewsPageHref = isAr ? sitePath('/ar/reviews/') : sitePath('/en/reviews/');
 ---
 
-<section class="w-full bg-[#fcf9f2] py-20 lg:py-24 overflow-hidden">
+<section
+  id="reviews"
+  class="w-full bg-[#fcf9f2] py-20 lg:py-24 overflow-hidden scroll-mt-32"
+  data-reviews-root
+  data-lang={lang}
+  data-wa-number={SITE.waNumber}
+  data-base-count={String(reviews.length)}
+>
   <div class="max-w-7xl mx-auto px-6 lg:px-12">
 
-    <div class="text-center mb-14">
+    <!-- Section Header -->
+    <div class="text-center max-w-3xl mx-auto mb-10">
       <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#fedb98] text-[#785f28] text-xs font-bold font-['Inter'] mb-4">
         <span class="material-symbols-outlined text-[15px]">reviews</span>
-        {isAr ? 'آراء عملائنا الحقيقية' : 'Real Client Reviews'}
+        {isAr ? 'آراء عملائنا وتقييماتهم' : 'Real Client Reviews & Feedback'}
       </div>
-      <h2 class="text-3xl lg:text-4xl font-bold text-[#001026] tracking-tight">
+      <h2 class="text-3xl lg:text-4xl font-bold text-[#001026] tracking-tight mb-4">
         {isAr ? 'ماذا يقول عملاؤنا في حفر الباطن؟' : 'What Our Hafar Al-Batin Clients Say'}
       </h2>
+      <p class="text-sm md:text-base text-[#44474e] leading-relaxed">
+        {isAr
+          ? 'اقرأ تجارب عملائنا في أحياء حفر الباطن، أو شاركنا رأيك وتقييمك مباشرة عبر النموذج أو عبر خرائط جوجل وحراج.'
+          : 'Read verified feedback from homeowners and businesses across Hafar Al-Batin, or leave your own review below, on Google Maps, or on Haraj.'}
+      </p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      {reviews.map(r => (
-        <div class="bg-white rounded-2xl p-7 border border-[rgba(200,169,106,0.2)] shadow-sm hover:shadow-lg transition-shadow">
-          <!-- Stars -->
-          <div class="flex gap-1 mb-4">
-            {Array.from({ length: r.stars }).map(() => (
-              <span class="material-symbols-outlined text-[#735b24] text-[20px]" style="font-variation-settings:'FILL' 1">star</span>
+    <!-- Rating Summary + Google Maps / Haraj Buttons -->
+    <div class="bg-white rounded-2xl border border-[rgba(200,169,106,0.28)] shadow-sm p-6 md:p-7 mb-12 flex flex-col lg:flex-row items-center justify-between gap-6">
+      <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-start">
+        <div class="w-16 h-16 rounded-2xl bg-[#001026] text-[#fedb98] flex flex-col items-center justify-center shrink-0 shadow-md">
+          <span class="text-2xl font-bold leading-none font-['Inter']" data-avg-rating>5.0</span>
+          <span class="text-[10px] text-white/70 font-['Inter'] mt-0.5">/ 5.0</span>
+        </div>
+        <div>
+          <div class="flex items-center justify-center sm:justify-start gap-0.5 mb-1">
+            {Array.from({ length: 5 }).map(() => (
+              <svg viewBox="0 0 24 24" class="w-5 h-5 fill-[#c8a96a]" aria-hidden="true"><path d={starSvgPath} /></svg>
             ))}
           </div>
-          <!-- Quote -->
-          <p class="text-sm text-[#44474e] leading-relaxed mb-5 italic">
-            "{isAr ? r.ar : r.en}"
-          </p>
+          <div class="text-sm font-bold text-[#001026]">
+            {isAr ? 'تقييم ممتاز من عملائنا' : 'Excellent Customer Satisfaction'}
+          </div>
+          <div class="text-xs text-[#74777f]">
+            {isAr ? (
+              <>مبني على <span data-review-count>{reviews.length}</span> تقييمات منشورة · حفر الباطن</>
+            ) : (
+              <>Based on <span data-review-count>{reviews.length}</span> published reviews · Hafar Al-Batin</>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 w-full lg:w-auto">
+        <a
+          href={SITE.googleReviewUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#001026] text-white hover:bg-[#0b2545] transition-all text-xs font-bold shadow-sm"
+        >
+          <span class="material-symbols-outlined text-[18px] text-[#fedb98]">pin_drop</span>
+          <span>{isAr ? 'قيّمنا على خرائط جوجل' : 'Review on Google Maps'}</span>
+        </a>
+        <a
+          href={SITE.harajUrl}
+          target="_blank"
+          rel="me noopener noreferrer"
+          class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#f6f3ec] text-[#001026] border border-[#c8a96a]/50 hover:bg-[#fedb98]/40 transition-all text-xs font-bold shadow-sm"
+        >
+          <span class="material-symbols-outlined text-[18px] text-[#735b24]">storefront</span>
+          <span>{isAr ? 'تقييماتنا على حراج' : 'Reviews on Haraj'}</span>
+        </a>
+        <a
+          href="#write-review"
+          class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#fedb98] text-[#001026] hover:bg-[#f5cb78] transition-all text-xs font-bold shadow-sm"
+        >
+          <span class="material-symbols-outlined text-[18px]">rate_review</span>
+          <span>{isAr ? 'أضف تقييمك الآن' : 'Write a Review'}</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Reviews Grid (seeded + locally saved user submissions appended safely via JS) -->
+    <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14" data-reviews-grid>
+      {reviews.map(r => (
+        <article class="bg-white rounded-2xl p-7 border border-[rgba(200,169,106,0.2)] shadow-sm hover:shadow-lg transition-shadow flex flex-col justify-between">
+          <div>
+            <!-- Stars & service pill -->
+            <div class="flex items-center justify-between gap-2 mb-4 flex-wrap">
+              <div class="flex gap-0.5" aria-label={isAr ? `${r.stars} من 5 نجوم` : `${r.stars} out of 5 stars`}>
+                {Array.from({ length: r.stars }).map(() => (
+                  <svg viewBox="0 0 24 24" class="w-5 h-5 fill-[#c8a96a]" aria-hidden="true"><path d={starSvgPath} /></svg>
+                ))}
+              </div>
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#f6f3ec] text-[#735b24] border border-[#e5e2db]">
+                {isAr ? r.service_ar : r.service_en}
+              </span>
+            </div>
+            <!-- Quote -->
+            <p class="text-sm text-[#44474e] leading-relaxed mb-5 italic">
+              "{isAr ? r.ar : r.en}"
+            </p>
+          </div>
           <!-- Author -->
           <div class="flex items-center gap-3 pt-4 border-t border-[#e5e2db]">
             <div class="w-10 h-10 rounded-full bg-[#fedb98] flex items-center justify-center text-[#735b24] font-bold text-sm shrink-0">
@@ -59,9 +170,411 @@ const reviews = [
               </div>
             </div>
           </div>
-        </div>
+        </article>
       ))}
+    </div>
+
+    <!-- Interactive On-Site Review Submission Card -->
+    <div id="write-review" class="scroll-mt-32 bg-white rounded-3xl border border-[#c8a96a]/40 shadow-xl p-6 sm:p-8 lg:p-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Left intro -->
+        <div class="lg:col-span-5 flex flex-col gap-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#001026] text-[#fedb98] text-xs font-bold w-fit">
+            <span class="material-symbols-outlined text-[15px]">edit_note</span>
+            {isAr ? 'شاركنا تجربتك' : 'Share Your Experience'}
+          </div>
+          <h3 class="text-2xl md:text-3xl font-bold text-[#001026] leading-snug">
+            {isAr ? 'اكتب تقييمك عن خدمتنا' : 'Leave Your Review & Feedback'}
+          </h3>
+          <p class="text-sm text-[#44474e] leading-relaxed">
+            {isAr
+              ? 'رأيك يساعدنا على تطوير خدمات جلي وتلميع الرخام والبلاط بحفر الباطن ويساعد عملاءنا الآخرين في اتخاذ القرار.'
+              : 'Your feedback helps us maintain top marble and tile restoration quality in Hafar Al-Batin and guides fellow homeowners.'}
+          </p>
+          <div class="rounded-2xl bg-[#f6f3ec] border border-[#e5e2db] p-4 text-xs text-[#44474e] leading-relaxed flex items-start gap-2.5">
+            <span class="material-symbols-outlined text-[18px] text-[#735b24] shrink-0 mt-0.5">verified_user</span>
+            <span>
+              {isAr
+                ? 'سيظهر تقييمك فوراً على جهازك، كما يُرسل تلقائياً عبر الواتساب لفريقنا لاعتماده ونشره بشكل دائم على الموقع.'
+                : 'Your review appears immediately on this device and opens a pre-filled WhatsApp message so our team can verify and publish it permanently.'}
+            </span>
+          </div>
+          {showFullPageLink && (
+            <a
+              href={reviewsPageHref}
+              class="inline-flex items-center gap-1.5 text-sm font-bold text-[#735b24] hover:text-[#001026] hover:underline w-fit mt-1"
+            >
+              <span>{isAr ? 'زيارة صفحة التقييمات الكاملة' : 'Open full Reviews & Feedback page'}</span>
+              <span class="material-symbols-outlined text-[18px]">{isAr ? 'arrow_back' : 'arrow_forward'}</span>
+            </a>
+          )}
+        </div>
+
+        <!-- Right form -->
+        <div class="lg:col-span-7">
+          <form class="flex flex-col gap-5" data-review-form>
+            <!-- Star Rating Picker -->
+            <div>
+              <span class="block text-sm font-semibold text-[#1c1c18] mb-2">
+                {isAr ? 'تقييمك بالنجوم' : 'Star Rating'}
+              </span>
+              <div class="flex items-center gap-1.5 flex-wrap" role="radiogroup" aria-label={isAr ? 'اختر عدد النجوم' : 'Select star rating'} data-star-picker>
+                {[1, 2, 3, 4, 5].map(num => (
+                  <button
+                    type="button"
+                    data-star-value={String(num)}
+                    aria-label={isAr ? `${num} نجوم` : `${num} stars`}
+                    aria-checked={num === 5 ? 'true' : 'false'}
+                    role="radio"
+                    class="p-1 rounded-lg hover:bg-[#fedb98]/30 focus:outline-none focus:ring-2 focus:ring-[#c8a96a] transition-transform hover:scale-110 cursor-pointer"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      class="w-8 h-8 fill-[#c8a96a] transition-colors"
+                      data-star-svg
+                      aria-hidden="true"
+                    ><path d={starSvgPath} /></svg>
+                  </button>
+                ))}
+                <span class="text-xs font-bold text-[#735b24] ms-2 font-['Inter']" data-star-label>
+                  {isAr ? '5 / 5 — ممتاز' : '5 / 5 — Excellent'}
+                </span>
+              </div>
+              <input type="hidden" name="rating" value="5" data-rating-input />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Name -->
+              <div>
+                <label class="block text-sm font-semibold text-[#1c1c18] mb-1.5">
+                  {isAr ? 'الاسم الكريم' : 'Your Name'}
+                </label>
+                <input
+                  type="text"
+                  name="name"
+                  required
+                  maxlength="60"
+                  placeholder={isAr ? 'مثال: عبدالله الشمري' : 'e.g. Abdullah Al-Shammari'}
+                  class="w-full px-4 py-3 rounded-xl border border-[#e5e2db] bg-[#fcf9f2] text-[#1c1c18] text-sm focus:outline-none focus:border-[#c8a96a] focus:ring-1 focus:ring-[#c8a96a] placeholder:text-[#74777f]"
+                />
+              </div>
+
+              <!-- District -->
+              <div>
+                <label class="block text-sm font-semibold text-[#1c1c18] mb-1.5">
+                  {isAr ? 'الحي' : 'District'}
+                </label>
+                <select
+                  name="district"
+                  class="w-full px-4 py-3 rounded-xl border border-[#e5e2db] bg-[#fcf9f2] text-[#1c1c18] text-sm focus:outline-none focus:border-[#c8a96a]"
+                >
+                  {districts.map(d => <option value={d}>{d}</option>)}
+                </select>
+              </div>
+            </div>
+
+            <!-- Service -->
+            <div>
+              <label class="block text-sm font-semibold text-[#1c1c18] mb-1.5">
+                {isAr ? 'نوع الخدمة' : 'Service Received'}
+              </label>
+              <select
+                name="service"
+                class="w-full px-4 py-3 rounded-xl border border-[#e5e2db] bg-[#fcf9f2] text-[#1c1c18] text-sm focus:outline-none focus:border-[#c8a96a]"
+              >
+                {services.map(s => <option value={s}>{s}</option>)}
+              </select>
+            </div>
+
+            <!-- Comment -->
+            <div>
+              <label class="block text-sm font-semibold text-[#1c1c18] mb-1.5">
+                {isAr ? 'رأيك وتعليقك' : 'Your Feedback'}
+              </label>
+              <textarea
+                name="comment"
+                required
+                rows="3"
+                maxlength="500"
+                placeholder={isAr ? 'اكتب تجربتك معنا (جودة الجلي، الالتزام بالمواعيد، النظافة...)' : 'Tell us about the shine quality, cleanliness, and team service...'}
+                class="w-full px-4 py-3 rounded-xl border border-[#e5e2db] bg-[#fcf9f2] text-[#1c1c18] text-sm focus:outline-none focus:border-[#c8a96a] focus:ring-1 focus:ring-[#c8a96a] placeholder:text-[#74777f] resize-y"
+              ></textarea>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+              <button
+                type="submit"
+                class="flex-1 inline-flex items-center justify-center gap-2 bg-[#25D366] text-white hover:bg-[#20bd5a] transition-all py-3.5 px-6 rounded-xl font-bold text-sm shadow-md cursor-pointer"
+              >
+                <span class="material-symbols-outlined text-[20px]">send</span>
+                <span>{isAr ? 'نشر التقييم وإرساله عبر واتساب' : 'Post Review & Send via WhatsApp'}</span>
+              </button>
+            </div>
+
+            <!-- Confirmation Box -->
+            <div class="hidden rounded-2xl bg-[#f0fdf4] border border-[#86efac] p-4 text-sm text-[#14532d]" data-review-success>
+              <div class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-[#16a34a] text-[22px] shrink-0">check_circle</span>
+                <div class="flex flex-col gap-2">
+                  <p class="font-bold">
+                    {isAr
+                      ? 'شكراً لك! تم عرض تقييمك أعلاه.'
+                      : 'Thank you! Your review has been added above.'}
+                  </p>
+                  <p class="text-xs text-[#166534]">
+                    {isAr
+                      ? 'إذا لم يفتح واتساب تلقائياً، اضغط الزر أدناه لإرسال تقييمك لفريقنا لاعتماده بشكل دائم.'
+                      : 'If WhatsApp did not open automatically, click below to send your review for permanent approval.'}
+                  </p>
+                  <div class="flex flex-wrap gap-2 pt-1">
+                    <a
+                      href="#"
+                      target="_blank"
+                      rel="noopener"
+                      data-wa-fallback
+                      class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#25D366] text-white text-xs font-bold hover:brightness-105"
+                    >
+                      <span class="material-symbols-outlined text-[16px]">chat</span>
+                      <span>{isAr ? 'إرسال عبر واتساب' : 'Send via WhatsApp'}</span>
+                    </a>
+                    <a
+                      href={SITE.googleReviewUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#001026] text-white text-xs font-bold hover:bg-[#0b2545]"
+                    >
+                      <span class="material-symbols-outlined text-[16px] text-[#fedb98]">pin_drop</span>
+                      <span>{isAr ? 'أضفه أيضاً على جوجل' : 'Also post on Google'}</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </form>
+        </div>
+
+      </div>
     </div>
 
   </div>
 </section>
+
+<script>
+  const STORAGE_KEY = 'jb_client_reviews_v1';
+
+  interface StoredReview {
+    name: string;
+    district: string;
+    service: string;
+    rating: number;
+    comment: string;
+    createdAt: string;
+    lang: string;
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-reviews-root]').forEach((root) => {
+    const lang = root.dataset.lang === 'en' ? 'en' : 'ar';
+    const isAr = lang === 'ar';
+    const waNumber = root.dataset.waNumber || '';
+    const baseCount = Number(root.dataset.baseCount || '3');
+
+    const grid = root.querySelector<HTMLElement>('[data-reviews-grid]');
+    const countEl = root.querySelector<HTMLElement>('[data-review-count]');
+    const avgEl = root.querySelector<HTMLElement>('[data-avg-rating]');
+    const form = root.querySelector<HTMLFormElement>('[data-review-form]');
+    const ratingInput = root.querySelector<HTMLInputElement>('[data-rating-input]');
+    const starLabel = root.querySelector<HTMLElement>('[data-star-label]');
+    const starButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-star-value]'));
+    const successBox = root.querySelector<HTMLElement>('[data-review-success]');
+    const waFallback = root.querySelector<HTMLAnchorElement>('[data-wa-fallback]');
+
+    const labelsAr: Record<number, string> = {
+      1: '1 / 5 — ضعيف',
+      2: '2 / 5 — مقبول',
+      3: '3 / 5 — جيد',
+      4: '4 / 5 — جيد جداً',
+      5: '5 / 5 — ممتاز',
+    };
+    const labelsEn: Record<number, string> = {
+      1: '1 / 5 — Poor',
+      2: '2 / 5 — Fair',
+      3: '3 / 5 — Good',
+      4: '4 / 5 — Very Good',
+      5: '5 / 5 — Excellent',
+    };
+
+    const loadReviews = (): StoredReview[] => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    };
+
+    const saveReviews = (list: StoredReview[]) => {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 20)));
+      } catch {
+        // Ignore storage quota errors
+      }
+    };
+
+    const buildCard = (r: StoredReview): HTMLElement => {
+      const article = document.createElement('article');
+      article.className = 'bg-white rounded-2xl p-7 border border-[#735b24]/40 ring-1 ring-[#fedb98]/40 shadow-md flex flex-col justify-between';
+      article.dataset.userReview = '1';
+
+      const top = document.createElement('div');
+
+      const starsRow = document.createElement('div');
+      starsRow.className = 'flex items-center justify-between gap-2 mb-4 flex-wrap';
+
+      const starIcons = document.createElement('div');
+      starIcons.className = 'flex gap-0.5';
+      for (let i = 1; i <= 5; i++) {
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('aria-hidden', 'true');
+        svg.setAttribute('class', `w-5 h-5 ${i <= r.rating ? 'fill-[#c8a96a]' : 'fill-[#d8d5ce]'}`);
+        const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        p.setAttribute('d', 'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z');
+        svg.appendChild(p);
+        starIcons.appendChild(svg);
+      }
+
+      const tag = document.createElement('span');
+      tag.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#fedb98]/50 text-[#735b24] border border-[#735b24]/25';
+      tag.textContent = isAr ? 'جديد · قيد المراجعة' : 'New · Pending approval';
+
+      starsRow.appendChild(starIcons);
+      starsRow.appendChild(tag);
+
+      const serviceBadge = document.createElement('div');
+      serviceBadge.className = 'inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#f6f3ec] text-[#735b24] border border-[#e5e2db] mb-3';
+      serviceBadge.textContent = r.service;
+
+      const quote = document.createElement('p');
+      quote.className = 'text-sm text-[#44474e] leading-relaxed mb-5 italic break-words';
+      quote.textContent = `"${r.comment}"`;
+
+      top.appendChild(starsRow);
+      if (r.service) top.appendChild(serviceBadge);
+      top.appendChild(quote);
+
+      const footer = document.createElement('div');
+      footer.className = 'flex items-center gap-3 pt-4 border-t border-[#e5e2db]';
+
+      const avatar = document.createElement('div');
+      avatar.className = 'w-10 h-10 rounded-full bg-[#001026] text-[#fedb98] flex items-center justify-center font-bold text-sm shrink-0';
+      avatar.textContent = (r.name || '?').trim().charAt(0).toUpperCase();
+
+      const meta = document.createElement('div');
+      const nameEl = document.createElement('div');
+      nameEl.className = 'font-bold text-[#001026] text-sm';
+      nameEl.textContent = r.name;
+
+      const loc = document.createElement('div');
+      loc.className = 'text-xs text-[#44474e] flex items-center gap-1';
+      const locIcon = document.createElement('span');
+      locIcon.className = 'material-symbols-outlined text-[12px]';
+      locIcon.textContent = 'location_on';
+      const locText = document.createElement('span');
+      locText.textContent = r.district;
+      loc.appendChild(locIcon);
+      loc.appendChild(locText);
+
+      meta.appendChild(nameEl);
+      meta.appendChild(loc);
+      footer.appendChild(avatar);
+      footer.appendChild(meta);
+
+      article.appendChild(top);
+      article.appendChild(footer);
+      return article;
+    };
+
+    const renderStored = () => {
+      if (!grid) return;
+      grid.querySelectorAll('[data-user-review]').forEach((el) => el.remove());
+      const stored = loadReviews();
+      stored.forEach((r) => grid.prepend(buildCard(r)));
+
+      const totalCount = baseCount + stored.length;
+      if (countEl) countEl.textContent = String(totalCount);
+
+      if (avgEl) {
+        const sum = baseCount * 5 + stored.reduce((acc, r) => acc + Math.min(5, Math.max(1, r.rating)), 0);
+        avgEl.textContent = (sum / totalCount).toFixed(1);
+      }
+    };
+
+    const setStars = (value: number) => {
+      if (ratingInput) ratingInput.value = String(value);
+      starButtons.forEach((btn) => {
+        const v = Number(btn.dataset.starValue || '5');
+        btn.setAttribute('aria-checked', v === value ? 'true' : 'false');
+        const svg = btn.querySelector<SVGElement>('[data-star-svg]');
+        if (svg) {
+          svg.classList.toggle('fill-[#c8a96a]', v <= value);
+          svg.classList.toggle('fill-[#d8d5ce]', v > value);
+        }
+      });
+      if (starLabel) {
+        starLabel.textContent = isAr ? labelsAr[value] : labelsEn[value];
+      }
+    };
+
+    starButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setStars(Number(btn.dataset.starValue || '5'));
+      });
+    });
+
+    setStars(5);
+    renderStored();
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const name = String(fd.get('name') || '').trim();
+      const district = String(fd.get('district') || '').trim();
+      const service = String(fd.get('service') || '').trim();
+      const comment = String(fd.get('comment') || '').trim();
+      const rating = Math.min(5, Math.max(1, Number(fd.get('rating') || '5')));
+
+      if (!name || !comment) return;
+
+      const review: StoredReview = {
+        name,
+        district,
+        service,
+        rating,
+        comment,
+        createdAt: new Date().toISOString(),
+        lang,
+      };
+
+      const existing = loadReviews();
+      saveReviews([review, ...existing]);
+      renderStored();
+
+      const waMsg = isAr
+        ? `تقييم جديد من الموقع (${rating}/5 نجوم)\nالاسم: ${name}\nالحي: ${district}\nالخدمة: ${service}\nالتعليق: ${comment}`
+        : `New Website Review (${rating}/5 stars)\nName: ${name}\nDistrict: ${district}\nService: ${service}\nFeedback: ${comment}`;
+      const waHref = `https://wa.me/${waNumber}?text=${encodeURIComponent(waMsg)}`;
+
+      if (waFallback) waFallback.href = waHref;
+      if (successBox) successBox.classList.remove('hidden');
+
+      form.reset();
+      setStars(5);
+
+      window.open(waHref, '_blank', 'noopener');
+    });
+  });
+</script>
