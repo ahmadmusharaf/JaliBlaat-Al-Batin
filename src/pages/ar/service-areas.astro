@@ -7,8 +7,8 @@ import MobileCTABar from '../../components/MobileCTABar.astro';
 import PageHero from '../../components/sections/PageHero.astro';
 import { SITE, sitePath, waLink } from '../../data/site';
 
-const title = 'مناطق خدمة جلي البلاط والرخام بحفر الباطن | 12 حياً مغطى';
-const description = 'خدمات جلي وتلميع الأرضيات في جميع الأحياء الـ 12 بحفر الباطن: العزيزية، الخالدية، المحمدية، الروضة، الفيصلية والمزيد. معاينة مجانية 0539811299';
+const title = 'مناطق خدمة جلي البلاط والرخام بحفر الباطن | تغطية 12 حياً وضواحيها';
+const description = 'تغطية شاملة لخدمات جلي وتلميع الرخام والبلاط في جميع أحياء حفر الباطن: العزيزية، الخالدية، المحمدية، الروضة، الفيصلية، والقيصومة. معاينة مجانية 0539811299';
 
 const districts = [
   { name:'العزيزية',           nameEn:'Al-Aziziyah',       desc:'من أكبر الأحياء السكنية في حفر الباطن. نخدم الفلل والمجمعات السكنية والمنشآت التجارية في العزيزية.', icon:'home' },
@@ -47,9 +47,16 @@ const schema = JSON.stringify({
     },
     {
       "@type": "HomeAndConstructionBusiness",
+      "@id": `${SITE.url}/#business`,
       "name": SITE.name,
       "url": SITE.url + '/ar/service-areas/',
       "telephone": SITE.phone,
+      "sameAs": [
+        SITE.harajUrl,
+        SITE.tiktokUrl
+      ],
+      "image": `${SITE.url}/images/og-default.jpg`,
+      "priceRange": "SAR 12 - SAR 35",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": SITE.address.street,
@@ -67,6 +74,36 @@ const schema = JSON.stringify({
         "latitude": SITE.address.lat,
         "longitude": SITE.address.lng
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE.url}/ar/service-areas/#faq`,
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "هل تشمل المعاينة المجانية جميع أحياء حفر الباطن؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "نعم، نقدم معاينة ميدانية مجانية 100% بدون أي رسوم زيارة لكافة أحياء حفر الباطن الـ 12 بالإضافة إلى القيصومة والذيبية."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "كم يستغرق وصول فريق المعاينة إلى موقعي في حفر الباطن؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "يصل فريق المعاينة الميدانية خلال ساعتين كحد أقصى من تأكيد الموعد عبر الواتساب أو الاتصال، مزوداً بأجهزة الفحص وعينة تجريبية حية."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هل تقدمون خدمات جلي البلاط والرخام للمنشآت والمحلات التجارية بالأحياء؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "نعم، ننفذ مشاريع جلي وتلميع الأرضيات للمعارض والمحلات والمكاتب في حي البلدية والمحمدية وجميع أحياء حفر الباطن مع مرونة العمل ليلاً لتجنب تعطيل النشاط."
+          }
+        }
+      ]
     }
   ]
 });
@@ -85,8 +122,8 @@ const schema = JSON.stringify({
 
   <PageHero
     lang="ar"
-    title="تغطية كاملة لجميع أحياء حفر الباطن"
-    subtitle="نقدم خدمات جلي الأرضيات وترميم الأحجار في جميع الأحياء الـ 12 الرئيسية بحفر الباطن، المنطقة الشرقية."
+    title="مناطق خدمة جلي وتلميع البلاط والرخام بحفر الباطن"
+    subtitle="نقدم خدمات جلي الأرضيات وترميم الأحجار في جميع الأحياء الـ 12 الرئيسية بحفر الباطن وضواحيها، المنطقة الشرقية."
     badge="١٢ حي مغطى"
     bg="warm"
     accentIcon="location_on"
@@ -174,6 +211,62 @@ const schema = JSON.stringify({
               referrerpolicy="no-referrer-when-downgrade"
               title="خريطة نطاق خدمة حفر الباطن"
             ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Available in All Districts -->
+    <section class="py-12 bg-white border-b border-[#e5e2db]">
+      <div class="max-w-7xl mx-auto px-6 lg:px-12">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-6">
+          <div>
+            <h3 class="text-xl font-bold text-[#001026]">الخدمات المتوفرة لجميع أحياء حفر الباطن:</h3>
+            <p class="text-xs text-[#44474e] mt-1">نصلك أينما كنت بنفس معايير الجودة والضمان المعتمد</p>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <a href={sitePath('/ar/services/tile-polishing/')} class="px-3.5 py-2 rounded-xl bg-[#fcf9f2] border border-[#e5e2db] text-xs font-bold text-[#001026] hover:bg-[#001026] hover:text-white transition-all">
+              جلي وتلميع البلاط ←
+            </a>
+            <a href={sitePath('/ar/services/marble-polishing/')} class="px-3.5 py-2 rounded-xl bg-[#fcf9f2] border border-[#e5e2db] text-xs font-bold text-[#001026] hover:bg-[#001026] hover:text-white transition-all">
+              جلي وتلميع الرخام ←
+            </a>
+            <a href={sitePath('/ar/services/tile-cleaning/')} class="px-3.5 py-2 rounded-xl bg-[#fcf9f2] border border-[#e5e2db] text-xs font-bold text-[#001026] hover:bg-[#001026] hover:text-white transition-all">
+              تنظيف السيراميك والبورسلان ←
+            </a>
+            <a href={sitePath('/ar/pricing/')} class="px-3.5 py-2 rounded-xl bg-[#fcf9f2] border border-[#e5e2db] text-xs font-bold text-[#001026] hover:bg-[#001026] hover:text-white transition-all">
+              قائمة الأسعار المعتمدة ←
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section for Local Coverage -->
+    <section class="py-16 bg-[#f6f3ec]">
+      <div class="max-w-4xl mx-auto px-6 lg:px-12">
+        <div class="text-center mb-10">
+          <span class="text-xs font-bold text-[#735b24] bg-[#fedb98]/40 px-3 py-1 rounded-full">استفسارات التغطية</span>
+          <h2 class="text-2xl md:text-3xl font-bold text-[#001026] mt-3">الأسئلة الشائعة حول تغطية أحياء حفر الباطن</h2>
+        </div>
+        <div class="space-y-4">
+          <div class="bg-white p-6 rounded-2xl border border-[#e5e2db] shadow-sm">
+            <h3 class="font-bold text-[#001026] text-base mb-2">هل تشمل المعاينة المجانية جميع أحياء حفر الباطن؟</h3>
+            <p class="text-sm text-[#44474e] leading-relaxed">
+              نعم، نقدم معاينة ميدانية مجانية 100% بدون أي رسوم زيارة لكافة أحياء حفر الباطن الـ 12 بالإضافة إلى القيصومة والذيبية.
+            </p>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-[#e5e2db] shadow-sm">
+            <h3 class="font-bold text-[#001026] text-base mb-2">كم يستغرق وصول فريق المعاينة إلى موقعي في حفر الباطن؟</h3>
+            <p class="text-sm text-[#44474e] leading-relaxed">
+              يصل فريق المعاينة الميدانية خلال ساعتين كحد أقصى من تأكيد الموعد عبر الواتساب أو الاتصال، مزوداً بأجهزة الفحص وعينة تجريبية حية.
+            </p>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-[#e5e2db] shadow-sm">
+            <h3 class="font-bold text-[#001026] text-base mb-2">هل تقدمون خدمات جلي البلاط والرخام للمنشآت والمحلات التجارية بالأحياء؟</h3>
+            <p class="text-sm text-[#44474e] leading-relaxed">
+              نعم، ننفذ مشاريع جلي وتلميع الأرضيات للمعارض والمحلات والمكاتب في حي البلدية والمحمدية وجميع أحياء حفر الباطن مع مرونة العمل ليلاً لتجنب تعطيل النشاط.
+            </p>
           </div>
         </div>
       </div>

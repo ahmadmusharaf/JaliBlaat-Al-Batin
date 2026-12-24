@@ -1,5 +1,7 @@
 ---
 // src/components/sections/HowItWorks.astro
+import { sitePath } from '../../data/site';
+
 export interface Props {
   lang?: 'ar' | 'en';
 }
@@ -58,6 +60,24 @@ const steps = [
           </div>
         </div>
       ))}
+    </div>
+
+    <!-- Contextual internal links to Pricing & Contact -->
+    <div class="mt-14 flex flex-col sm:flex-row items-center justify-center gap-4 text-center">
+      <a
+        href={isAr ? sitePath('/ar/pricing/') : sitePath('/en/pricing/')}
+        class="inline-flex items-center gap-2 bg-[#fedb98] text-[#001026] hover:bg-white transition-all px-6 py-3.5 rounded-xl text-sm font-bold shadow-md"
+      >
+        <span>{isAr ? 'تعرف على أسعار الجلي وفريق العمل المعتمد' : 'View Transparent Pricing & Master Team'}</span>
+        <span class="material-symbols-outlined text-base">{isAr ? 'arrow_back' : 'arrow_forward'}</span>
+      </a>
+      <a
+        href={isAr ? sitePath('/ar/contact/') : sitePath('/en/contact/')}
+        class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white transition-all px-6 py-3.5 rounded-xl text-sm font-bold border border-white/20"
+      >
+        <span>{isAr ? 'احجز معاينة مجانية عبر صفحة الاتصال' : 'Book Free Diagnostic Inspection'}</span>
+        <span class="material-symbols-outlined text-base">{isAr ? 'arrow_back' : 'arrow_forward'}</span>
+      </a>
     </div>
 
   </div>

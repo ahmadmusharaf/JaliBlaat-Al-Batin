@@ -13,6 +13,7 @@ const services = [
     icon: 'diamond',
     icon2: 'verified',
     image: '/images/client/marble-majlis.jpg',
+    slug: '/services/marble-polishing/',
     ar: {
       title: 'جلي وترميم الرخام الطبيعي',
       desc: 'جلي وتلميع رخام كريم ماربل، تراورتين، وكريستال بأقراص الألماس المائي والكريستلايزر الإيطالي لإعطاء لمعان مرآتي فندقي يدوم لسنوات.',
@@ -28,13 +29,14 @@ const services = [
     icon: 'crop_square',
     icon2: 'cleaning_services',
     image: '/images/client/stairs-marble.jpg',
+    slug: '/services/tile-cleaning/',
     ar: {
-      title: 'جلي السيراميك والبورسلان',
+      title: 'تنظيف وتلميع السيراميك والبورسلان',
       desc: 'تنظيف عميق وجلي متخصص للبلاط والسيراميك والبورسلان لإزالة الترسبات الكلسية وتبييض الترويبة وتطبيق معالجة مانعة للانزلاق.',
       duration: '3–6 ساعات / 100 م²'
     },
     en: {
-      title: 'Ceramic & Porcelain Tile Polishing',
+      title: 'Ceramic & Tile Deep Cleaning',
       desc: 'Specialised deep cleaning and polishing for ceramic, porcelain, and glazed tiles, leaving floors bright, hygienic, and easy to clean.',
       duration: '3–6 hours / 100 m²'
     },
@@ -43,13 +45,14 @@ const services = [
     icon: 'texture',
     icon2: 'auto_awesome',
     image: '/images/client/commercial-hall.jpg',
+    slug: '/services/tile-polishing/',
     ar: {
-      title: 'طحن وتلميع التيرازو والبلاط',
+      title: 'جلي وتلميع البلاط والتيرازو',
       desc: 'تسوية الأسطح غير المستوية، معالجة التشققات، وطحن ماسي رطب بدون غبار لبلورة أرضيات التيرازو والبلاط إلى أعلى درجات اللمعان.',
       duration: '5–10 ساعات / 100 م²'
     },
     en: {
-      title: 'Terrazzo Grinding & Polishing',
+      title: 'Tile & Terrazzo Polishing',
       desc: 'Wet diamond grinding levels uneven surfaces, repairs cracks, and delivers a flawless, hygienic high-gloss crystallised finish.',
       duration: '5–10 hours / 100 m²'
     },
@@ -58,6 +61,7 @@ const services = [
     icon: 'panorama_horizontal',
     icon2: 'shield',
     image: '/images/client/onyx-bathroom.jpg',
+    slug: '/services/marble-polishing/',
     ar: {
       title: 'تلميع وتغليف الجرانيت والرخام الديكوري',
       desc: 'استعادة البريق العميق للجرانيت والرخام بأقراص الألماس المخصصة وتطبيق مواد نفاذة تحميه من امتصاص الزيوت، القهوة، والبقع بشكل دائم.',
@@ -73,6 +77,7 @@ const services = [
     icon: 'square_foot',
     icon2: 'eco',
     image: '/images/client/commercial-washroom.jpg',
+    slug: '/services/marble-polishing/',
     ar: {
       title: 'ترميم مغاسل الرخام والحجر الجيري',
       desc: 'صقل لطيف بمركبات مخصصة لحماية البنية البلورية الرقيقة للحجر، مع ملء الفراغات وتطبيق مادة عازلة متنفّسة عالية الجودة للمغاسل والأحواض.',
@@ -88,6 +93,7 @@ const services = [
     icon: 'foundation',
     icon2: 'construction',
     image: '/images/client/villa-hall.jpg',
+    slug: '/services/tile-polishing/',
     ar: {
       title: 'جلي صالات الاستقبال والبهو الفاخر',
       desc: 'تحويل الأرضيات والصالات الكبيرة إلى أسطح بلورية كريستالية متينة بدون فواصل بارزة، مقاومة للأتربة وسهلة التنظيف اليومي.',
@@ -164,11 +170,14 @@ const services = [
               {isAr ? svc.ar.desc : svc.en.desc}
             </p>
 
-            <div class="pt-4 border-t border-[#e5e2db] flex items-center justify-between">
-              <span class="text-xs text-[#74777f] flex items-center gap-1">
-                <span class="material-symbols-outlined text-[14px] text-[#735b24]">schedule</span>
-                <span>{isAr ? svc.ar.duration : svc.en.duration}</span>
-              </span>
+            <div class="pt-4 border-t border-[#e5e2db] flex items-center justify-between gap-2">
+              <a
+                href={sitePath((isAr ? '/ar' : '/en') + svc.slug)}
+                class="inline-flex items-center gap-1 text-xs font-bold text-[#001026] hover:text-[#735b24] transition-colors"
+              >
+                <span>{isAr ? 'تفاصيل الخدمة' : 'Service Details'}</span>
+                <span class="material-symbols-outlined text-[13px]">{isAr ? 'arrow_back' : 'arrow_forward'}</span>
+              </a>
 
               <a
                 href={`https://wa.me/${SITE.waNumber}?text=${encodeURIComponent(isAr ? 'السلام عليكم، أود الاستفسار عن خدمة ' + svc.ar.title + ' بحفر الباطن عبر jaliblaathafar.com' : 'Hello, I would like to inquire about ' + svc.en.title + ' via jaliblaathafar.com')}`}
@@ -176,7 +185,7 @@ const services = [
                 rel="noopener"
                 class="inline-flex items-center gap-1 text-xs font-bold font-['Inter'] text-[#002c0f] bg-[#66ff8e]/20 hover:bg-[#002c0f] hover:text-[#66ff8e] px-3 py-1.5 rounded-lg transition-colors border border-[#002c0f]/20"
               >
-                <span>{isAr ? 'اطلب تسعير' : 'Get Quote'}</span>
+                <span>{isAr ? 'تسعير واتساب' : 'Get Quote'}</span>
                 <span class="material-symbols-outlined text-[12px]">{isAr ? 'arrow_back' : 'arrow_forward'}</span>
               </a>
             </div>

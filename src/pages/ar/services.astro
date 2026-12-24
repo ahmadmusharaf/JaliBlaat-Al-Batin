@@ -7,8 +7,8 @@ import MobileCTABar from '../../components/MobileCTABar.astro';
 import PageHero from '../../components/sections/PageHero.astro';
 import { SITE, sitePath } from '../../data/site';
 
-const title = 'خدمات جلي وتلميع الرخام والبلاط بحفر الباطن | أسعار ومعاينة مجانية';
-const description = '6 خدمات جلي متخصصة: رخام، سيراميك، تيرازو، جرانيت، مغاسل رخام، وصالات الفلل. ماكينات إيطالية كلياندكس. جميع أحياء حفر الباطن 0539811299';
+const title = 'خدمات جلي وتلميع الرخام والبلاط بحفر الباطن | شركة جلي معتمدة';
+const description = 'دليل خدمات جلي وتلميع الرخام والبلاط والسيراميك بحفر الباطن. ماكينات كلياندكس الإيطالية، تسوية الفواصل، تلميع بلوري، وضمان معتمد. احجز معاينتك: 0539811299';
 
 const services = [
   {
@@ -128,6 +128,36 @@ const schema = JSON.stringify({
           }
         }
       }))
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE.url}/ar/services/#faq`,
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ما هي أفضل طريقة لجلي وتلميع الرخام والبلاط بحفر الباطن؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "أفضل طريقة هي نظام الجلي المائي المتدرج بأقراص الألماس وماكينات كلياندكس الإيطالية متبوعة ببلورة الكريستال الحراري، لأنها تسوي الفواصل وتزيل الخدوش دون انبعاث غبار أو استخدام أحماض حارقة."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "كم تستغرق عملية جلي وتلميع فيلا كاملة بحفر الباطن؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "تستغرق الفيلا بمساحة 300 إلى 500 متر مربع عادة من يومين إلى 3 أيام عمل بإشراف الأستاذ أمير خان وفريق الفنيين، مع تسليم ضمان رسمي مكتوب."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هل تقدمون عينة تجريبية مجانية قبل الاتفاق؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "نعم، نقدم معاينة ميدانية مجانية 100% مع جلي عينة تجريبية على مساحة متر مربع من أرضيتك لترى النتيجة واللمعان بنفسك قبل أي التزام مالي."
+          }
+        }
+      ]
     }
   ]
 });
@@ -146,7 +176,7 @@ const schema = JSON.stringify({
 
   <PageHero
     lang="ar"
-    title="خدمات الجلي والتلميع الاحترافية"
+    title="خدمات جلي وتلميع الرخام والبلاط بحفر الباطن"
     subtitle="جلي الرخام، ترميم البلاط، طحن التيرازو، وتلميع الجرانيت في جميع أحياء حفر الباطن. حرفيون معتمدون، معدات إيطالية متطورة، نتائج مضمونة."
     badge="٦ خدمات متخصصة معتمدة"
     accentIcon="construction"
@@ -157,6 +187,80 @@ const schema = JSON.stringify({
   />
 
   <main>
+    <!-- ── Dedicated In-Depth Service Hubs ── -->
+    <section class="py-12 bg-white border-b border-[#e5e2db]">
+      <div class="max-w-7xl mx-auto px-6 lg:px-12">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-bold text-[#735b24] uppercase tracking-wider bg-[#fedb98]/40 px-3 py-1 rounded-full">أقسام الخدمات التفصيلية</span>
+            <h2 class="text-2xl lg:text-3xl font-bold text-[#001026] mt-2">صفحات الخدمات المتخصصة بحفر الباطن</h2>
+          </div>
+          <p class="text-xs md:text-sm text-[#44474e] max-w-md">
+            تعرف على التفاصيل التقنية، خطوات العمل المعتمدة، وضمان الجودة لكل خدمة من خدماتنا الرئيسية.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <a
+            href={sitePath('/ar/services/tile-polishing/')}
+            class="group p-6 rounded-2xl bg-[#fcf9f2] border border-[#e5e2db] hover:border-[#735b24] hover:shadow-lg transition-all flex flex-col justify-between"
+          >
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-[#001026] text-[#ffdf9f] flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+                <span class="material-symbols-outlined text-2xl">texture</span>
+              </div>
+              <h3 class="text-xl font-bold text-[#001026] group-hover:text-[#735b24] transition-colors mb-2">جلي وتلميع البلاط</h3>
+              <p class="text-sm text-[#44474e] leading-relaxed mb-4">
+                جلي وتسوية البلاط العادي، التيرازو، بلاط الأحواش، والأسطح بأقراص الألماس الإيطالية كلياندكس بدون غبار.
+              </p>
+            </div>
+            <div class="text-xs font-bold text-[#735b24] flex items-center gap-1">
+              <span>عرض تفاصيل خدمة جلي البلاط</span>
+              <span class="material-symbols-outlined text-sm group-hover:-translate-x-1 transition-transform">arrow_back</span>
+            </div>
+          </a>
+
+          <a
+            href={sitePath('/ar/services/marble-polishing/')}
+            class="group p-6 rounded-2xl bg-[#fcf9f2] border border-[#e5e2db] hover:border-[#735b24] hover:shadow-lg transition-all flex flex-col justify-between"
+          >
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-[#735b24] text-white flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+                <span class="material-symbols-outlined text-2xl">diamond</span>
+              </div>
+              <h3 class="text-xl font-bold text-[#001026] group-hover:text-[#735b24] transition-colors mb-2">جلي وتلميع الرخام</h3>
+              <p class="text-sm text-[#44474e] leading-relaxed mb-4">
+                صقل الرخام الطبيعي والمجالس والدرج، معالجة الفواصل بالإيبوكسي، وبلورة الكريستال الحراري لبريق مرآتي فندقي.
+              </p>
+            </div>
+            <div class="text-xs font-bold text-[#735b24] flex items-center gap-1">
+              <span>عرض تفاصيل خدمة جلي الرخام</span>
+              <span class="material-symbols-outlined text-sm group-hover:-translate-x-1 transition-transform">arrow_back</span>
+            </div>
+          </a>
+
+          <a
+            href={sitePath('/ar/services/tile-cleaning/')}
+            class="group p-6 rounded-2xl bg-[#fcf9f2] border border-[#e5e2db] hover:border-[#735b24] hover:shadow-lg transition-all flex flex-col justify-between"
+          >
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-[#002c0f] text-[#66ff8e] flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+                <span class="material-symbols-outlined text-2xl">cleaning_services</span>
+              </div>
+              <h3 class="text-xl font-bold text-[#001026] group-hover:text-[#735b24] transition-colors mb-2">تنظيف البلاط والسيراميك</h3>
+              <p class="text-sm text-[#44474e] leading-relaxed mb-4">
+                تنظيف ما بعد التشطيب، إزالة بقع البوية والإسمنت، وتبييض الترويبة والفواصل المسودة بمواد قلوية آمنة.
+              </p>
+            </div>
+            <div class="text-xs font-bold text-[#735b24] flex items-center gap-1">
+              <span>عرض تفاصيل تنظيف السيراميك</span>
+              <span class="material-symbols-outlined text-sm group-hover:-translate-x-1 transition-transform">arrow_back</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- ── Services Grid ── -->
     <section class="py-20 bg-[#fcf9f2]">
       <div class="max-w-7xl mx-auto px-6 lg:px-12">
@@ -253,6 +357,36 @@ const schema = JSON.stringify({
               </div>
             </article>
           ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FAQ Section ── -->
+    <section class="py-16 bg-[#f6f3ec] border-t border-[#e5e2db]">
+      <div class="max-w-4xl mx-auto px-6 lg:px-12">
+        <div class="text-center mb-10">
+          <span class="text-xs font-bold text-[#735b24] uppercase tracking-wider bg-[#fedb98]/40 px-3 py-1 rounded-full">استفسارات متكررة</span>
+          <h2 class="text-2xl md:text-3xl font-bold text-[#001026] mt-3">الأسئلة الشائعة حول خدمات الجلي بحفر الباطن</h2>
+        </div>
+        <div class="space-y-4">
+          <div class="bg-white p-6 rounded-2xl border border-[#e5e2db] shadow-sm">
+            <h3 class="font-bold text-[#001026] text-base mb-2">ما هي أفضل طريقة لجلي وتلميع الرخام والبلاط بحفر الباطن؟</h3>
+            <p class="text-sm text-[#44474e] leading-relaxed">
+              أفضل طريقة هي نظام الجلي المائي المتدرج بأقراص الألماس وماكينات كلياندكس الإيطالية متبوعة ببلورة الكريستال الحراري، لأنها تسوي الفواصل وتزيل الخدوش دون انبعاث غبار أو استخدام أحماض حارقة.
+            </p>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-[#e5e2db] shadow-sm">
+            <h3 class="font-bold text-[#001026] text-base mb-2">كم تستغرق عملية جلي وتلميع فيلا كاملة بحفر الباطن؟</h3>
+            <p class="text-sm text-[#44474e] leading-relaxed">
+              تستغرق الفيلا بمساحة 300 إلى 500 متر مربع عادة من يومين إلى 3 أيام عمل بإشراف الأستاذ أمير خان وفريق الفنيين، مع تسليم ضمان رسمي مكتوب.
+            </p>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-[#e5e2db] shadow-sm">
+            <h3 class="font-bold text-[#001026] text-base mb-2">هل تقدمون عينة تجريبية مجانية قبل الاتفاق؟</h3>
+            <p class="text-sm text-[#44474e] leading-relaxed">
+              نعم، نقدم معاينة ميدانية مجانية 100% مع جلي عينة تجريبية على مساحة متر مربع من أرضيتك لترى النتيجة واللمعان بنفسك قبل أي التزام مالي.
+            </p>
+          </div>
         </div>
       </div>
     </section>

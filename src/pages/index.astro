@@ -17,6 +17,15 @@ const schema = JSON.stringify({
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebSite",
+      "@id": `${SITE.url}/#website`,
+      "url": SITE.url,
+      "name": "جلي بلاط حفر الباطن | JaliBlaat Al Batin",
+      "description": "المؤسسة الرائدة المتخصصة في جلي وتلميع الرخام، البلاط، السيراميك، والبورسلان بحفر الباطن بأحدث ماكينات كلياندكس الإيطالية",
+      "inLanguage": ["ar", "en"],
+      "publisher": { "@id": `${SITE.url}/#business` }
+    },
+    {
       "@type": "HomeAndConstructionBusiness",
       "@id": `${SITE.url}/#business`,
       "name": "جلي بلاط حفر الباطن | JaliBlaat Al Batin",
@@ -25,10 +34,39 @@ const schema = JSON.stringify({
         "شركة جلي بلاط بحفر الباطن",
         "JaliBlaat Al Batin"
       ],
+      "founder": {
+        "@type": "Person",
+        "name": "Amir Khan (أمير خان)",
+        "jobTitle": "Owner & Operations Director"
+      },
       "url": SITE.url,
       "telephone": SITE.phone,
+      "email": SITE.email,
       "image": `${SITE.url}/images/og-default.jpg`,
-      "priceRange": "$$",
+      "priceRange": "SAR 12 - SAR 35",
+      "currenciesAccepted": "SAR",
+      "paymentAccepted": "Cash, Credit Card, Bank Transfer, Mada",
+      "hasMap": "https://maps.google.com/maps?q=Hafar+Al+Batin,+Saudi+Arabia",
+      "sameAs": [
+        SITE.harajUrl,
+        SITE.tiktokUrl
+      ],
+      "knowsAbout": [
+        "جلي بلاط حفر الباطن",
+        "جلي بلاط بحفر الباطن",
+        "شركة جلي بلاط بحفر الباطن",
+        "تلميع بلاط حفر الباطن",
+        "تنظيف بلاط حفر الباطن",
+        "جلي رخام حفر الباطن",
+        "تلميع رخام حفر الباطن",
+        "تنظيف سيراميك حفر الباطن",
+        "جلي وتلميع الرخام الطبيعي",
+        "تلميع البورسلان والسيراميك",
+        "طحن التيرازو والبلاط البلدي",
+        "تلميع وعزل الجرانيت",
+        "معالجة فواصل الرخام بالإيبوكسي",
+        "بلورة الكريستال الإيطالي"
+      ],
       "address": {
         "@type": "PostalAddress",
         "streetAddress": SITE.address.street,
@@ -155,8 +193,8 @@ const schema = JSON.stringify({
 ---
 
 <PageLayout
-  title="جلي بلاط حفر الباطن | شركة جلي وتلميع رخام وأرضيات"
-  description="خبراء جلي وتلميع الرخام والبلاط والسيراميك في حفر الباطن. أقراص ماسية إيطالية، معاينة مجانية، ضمان مكتوب. اتصل الآن: 0539811299"
+  title="جلي بلاط حفر الباطن | شركة جلي وتلميع البلاط"
+  description="أفضل شركة جلي بلاط بحفر الباطن لخدمات جلي وتلميع الرخام، السيراميك، والبورسلان بأحدث ماكينات كلياندكس الإيطالية. معاينة مجانية وضمان معتمد. اتصل: 0539811299"
   lang="ar"
   canonical="https://jaliblaathafar.com/"
   hreflangAr="https://jaliblaathafar.com/"

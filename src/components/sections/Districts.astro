@@ -109,6 +109,17 @@ const gmapsDirectUrl = 'https://www.google.com/maps/search/?api=1&query=' + enco
               );
             })}
           </div>
+
+          <!-- View All Service Areas Link -->
+          <div class="mb-6">
+            <a
+              href={isAr ? sitePath('/ar/service-areas/') : sitePath('/en/service-areas/')}
+              class="inline-flex items-center gap-2 bg-[#001026] text-white hover:bg-[#0b2545] transition-all px-6 py-3 rounded-xl text-xs font-bold shadow-sm"
+            >
+              <span>{isAr ? 'عرض خريطة وتفاصيل تغطية أحياء حفر الباطن الـ 12' : 'View Full Hafar Al-Batin Districts Coverage & Map'}</span>
+              <span class="material-symbols-outlined text-[15px]">{isAr ? 'arrow_back' : 'arrow_forward'}</span>
+            </a>
+          </div>
         </div>
 
         <!-- SEO Keyword Note -->

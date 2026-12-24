@@ -1,6 +1,6 @@
 ---
 // src/components/sections/TeamShowcase.astro
-// Showcase of CEO Amir Chamkani & the Master Stoneworks Team in Hafar Al-Batin
+// Showcase of Master Amir Khan & the Master Stoneworks Team in Hafar Al-Batin
 import { SITE, waLink } from '../../data/site';
 
 export interface Props {
@@ -12,8 +12,8 @@ const isAr = lang === 'ar';
 
 const teamMembers = [
   {
-    name_ar: 'عامر تشامكاني (Amir Chamkani)',
-    name_en: 'Amir Chamkani',
+    name_ar: 'أمير خان (Amir Khan)',
+    name_en: 'Amir Khan',
     role_ar: 'الرئيس التنفيذي والمشرف العام على المشاريع',
     role_en: 'Chief Executive Officer & Stoneworks Director',
     isCeo: true,
@@ -22,12 +22,12 @@ const teamMembers = [
     waNumber: SITE.waNumber,
     badge_ar: 'القيادة الفنية والإشراف الميداني المباشر',
     badge_en: 'Executive Leadership & Quality Oversight',
-    experience_ar: 'خبرة أكثر من 15 عاماً في صقل الرخام الطبيعي',
-    experience_en: '15+ Years in Luxury Marble & Stone Craftsmanship',
-    bio_ar: 'يشرف الأستاذ عامر تشامكاني مباشرة على معاينة المشاريع السكنية والفلل والقصور والمنشآت التجارية بحفر الباطن. يضمن تطبيق أعلى بروتوكولات الصقل الإيطالي بأقراص الألماس، واعتماد الضمان المكتوب لكل عميل شخصياً.',
-    bio_en: 'Mr. Amir Chamkani personally directs all residential, luxury villa, and commercial stone restoration contracts across Hafar Al-Batin. He oversees adherence to authentic Italian Klindex polishing protocols and signs off on certified written warranties.',
-    specialties_ar: ['معاينة وتحديد نوع الحجر والرخام', 'تخطيط بروتوكول الصقل الحراري', 'الإشراف على الضمان المعتمد والمشاريع الكبرى'],
-    specialties_en: ['Stone Petrography & Lippage Assessment', 'Thermal Crystallization Protocol Planning', 'Certified Warranty & Commercial Contract Oversight']
+    experience_ar: 'خبرة أكثر من 15 عاماً في صقل وجلي البلاط والرخام',
+    experience_en: '15+ Years in Tile & Marble Craftsmanship',
+    bio_ar: 'يشرف الأستاذ أمير خان مباشرة على معاينة المشاريع السكنية والفلل والقصور والمنشآت التجارية بحفر الباطن. يضمن تطبيق أعلى بروتوكولات الصقل الإيطالي بأقراص الألماس، واعتماد الضمان المكتوب لكل عميل شخصياً.',
+    bio_en: 'Mr. Amir Khan personally directs all residential, luxury villa, and commercial tile and stone restoration contracts across Hafar Al-Batin. He oversees adherence to authentic Italian Klindex polishing protocols and signs off on certified written warranties.',
+    specialties_ar: ['معاينة وتحديد نوع الحجر والرخام والبلاط', 'تخطيط بروتوكول الصقل الحراري', 'الإشراف على الضمان المعتمد والمشاريع الكبرى'],
+    specialties_en: ['Stone & Tile Lippage Assessment', 'Thermal Crystallization Protocol Planning', 'Certified Warranty & Commercial Contract Oversight']
   },
   {
     name_ar: 'معلم طارق (خبير ماكينات كلياندكس)',
@@ -213,13 +213,13 @@ const teamMembers = [
           </h3>
           <p class="text-sm text-[#44474e] leading-relaxed">
             {isAr
-              ? 'تختلف الأرضيات اختلافاً جوهرياً؛ فالرخام الطبيعي كروما مارفل أو الروز برتغالي يحتاج بروتوكول تلميع وأقراص ألماس تختلف كلياً عن البورسلان أو التيرازو. ونظراً لأن تحديد الأسعار العشوائي عبر الهاتف قد يظلم العميل أو يؤثر على جودة المواد الإيطالية المستخدمة، يلتزم الأستاذ عامر تشامكاني وطاقمنا الفني بتقديم معاينة ميدانية مجانية 100% مع فحص مساحة وحالة الأرضية لتقديم السعر الأدق والأنسب.'
-              : 'Different stone varieties (Crema Marfil, Thassos, Granite, or Terrazzo) require distinct diamond grit sequences and chemical crystallization agents. To ensure you never overpay or receive compromised results, CEO Amir Chamkani and our field specialists conduct 100% free inspections to provide the fairest, most accurate quotation.'}
+              ? 'تختلف الأرضيات اختلافاً جوهرياً؛ فالرخام الطبيعي كروما مارفل أو الروز برتغالي يحتاج بروتوكول تلميع وأقراص ألماس تختلف كلياً عن البورسلان أو التيرازو. ونظراً لأن تحديد الأسعار العشوائي عبر الهاتف قد يظلم العميل أو يؤثر على جودة المواد الإيطالية المستخدمة، يلتزم الأستاذ أمير خان وطاقمنا الفني بتقديم معاينة ميدانية مجانية 100% مع فحص مساحة وحالة الأرضية لتقديم السعر الأدق والأنسب.'
+              : 'Different stone varieties (Crema Marfil, Thassos, Granite, or Terrazzo) require distinct diamond grit sequences and chemical crystallization agents. To ensure you never overpay or receive compromised results, CEO Amir Khan and our field specialists conduct 100% free inspections to provide the fairest, most accurate quotation.'}
           </p>
         </div>
         <div class="lg:col-span-4 flex flex-col gap-3">
           <a
-            href={`https://wa.me/${SITE.waNumber}?text=${encodeURIComponent(isAr ? 'السلام عليكم الأستاذ عامر تشامكاني، أريد إرسال صور الأرضية للحصول على تسعير فوري' : 'Hello Mr. Amir Chamkani, I would like to send floor photos for an instant assessment')}`}
+            href={`https://wa.me/${SITE.waNumber}?text=${encodeURIComponent(isAr ? 'السلام عليكم الأستاذ أمير خان، أريد إرسال صور الأرضية للحصول على تسعير فوري' : 'Hello Mr. Amir Khan, I would like to send floor photos for an instant assessment')}`}
             target="_blank"
             rel="noopener"
             class="w-full flex items-center justify-center gap-2 bg-[#25D366] text-white hover:bg-[#20bd5a] transition-all py-3.5 px-6 rounded-xl font-bold text-sm shadow-md"
@@ -232,7 +232,7 @@ const teamMembers = [
             class="w-full flex items-center justify-center gap-2 bg-[#001026] text-white hover:bg-[#0b2545] transition-all py-3.5 px-6 rounded-xl font-bold text-sm shadow-md"
           >
             <span class="material-symbols-outlined text-[18px]">phone_in_talk</span>
-            <span>{isAr ? 'اتصال مباشر بالسيد عامر تشامكاني' : 'Call CEO Amir Chamkani'}</span>
+            <span>{isAr ? 'اتصال مباشر بالسيد أمير خان' : 'Call CEO Amir Khan'}</span>
           </a>
         </div>
       </div>

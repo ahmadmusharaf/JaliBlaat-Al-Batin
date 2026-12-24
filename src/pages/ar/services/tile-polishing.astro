@@ -1,0 +1,422 @@
+---
+// src/pages/ar/services/tile-polishing.astro
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import MobileCTABar from '../../../components/MobileCTABar.astro';
+import PageHero from '../../../components/sections/PageHero.astro';
+import ContactForm from '../../../components/sections/ContactForm.astro';
+import { SITE, sitePath, waLink } from '../../../data/site';
+
+const title = 'جلي وتلميع البلاط بحفر الباطن | شركة جلي بلاط معتمدة';
+const description = 'أفضل خدمات جلي وتلميع البلاط بحفر الباطن بأحدث ماكينات كلياندكس الإيطالية. إزالة الخدوش، تسوية الفواصل، تلميع بلوري وضمان معتمد. معاينة مجانية 0539811299';
+
+const schema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "الرئيسية",
+          "item": SITE.url + '/'
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "خدماتنا",
+          "item": SITE.url + '/ar/services/'
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "جلي وتلميع البلاط",
+          "item": SITE.url + '/ar/services/tile-polishing/'
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": `${SITE.url}/ar/services/tile-polishing/#service`,
+      "name": "جلي وتلميع البلاط بحفر الباطن",
+      "alternateName": [
+        "جلي بلاط حفر الباطن",
+        "جلي بلاط بحفر الباطن",
+        "شركة جلي بلاط بحفر الباطن",
+        "تلميع بلاط حفر الباطن"
+      ],
+      "serviceType": "Tile Polishing & Floor Grinding",
+      "provider": {
+        "@type": "HomeAndConstructionBusiness",
+        "name": SITE.name,
+        "telephone": SITE.phone,
+        "url": SITE.url,
+        "founder": {
+          "@type": "Person",
+          "name": "Amir Khan (أمير خان)"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": SITE.address.street,
+          "addressLocality": SITE.address.city,
+          "addressRegion": SITE.address.region,
+          "addressCountry": SITE.address.country
+        }
+      },
+      "areaServed": SITE.districts.ar.map(d => ({
+        "@type": "AdministrativeArea",
+        "name": `حي ${d}، حفر الباطن`
+      })),
+      "description": "خدمات احترافية في جلي وتلميع البلاط العادي والبلدي والتيرازو وبلاط الأحواش بحفر الباطن باستخدام ماكينات كلياندكس الإيطالية ونظام الألماس المائي بدون غبار.",
+      "offers": {
+        "@type": "Offer",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "priceRange": "SAR 12 - SAR 25",
+          "priceCurrency": "SAR"
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE.url}/ar/services/tile-polishing/#faq`,
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "كم سعر جلي البلاط في حفر الباطن للمتر المربع؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "يبدأ سعر جلي البلاط في حفر الباطن من 12 إلى 25 ريال سعودي للمتر المربع، ويعتمد السعر على مساحة العمل وحالة البلاط ودرجة تسوية الفواصل المطلوبة. نوفر معاينة ميدانية وعينة مجانية 100%."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هل يسبب جلي البلاط أي غبار داخل المنزل؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "لا إطلاقاً. نستخدم ماكينات كلياندكس Klindex الإيطالية المزودة بتقنية الجلي المائي مع شفط فوري للرواسب المائية، مما يمنع انبعاث أي ذرات غبار في الهواء ويحافظ على نظافة الأثاث والستائر."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هل يمكن جلي بلاط الأحواش والأسطح الخارجية؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "نعم، نقدم خدمة متخصصة في جلي بلاط الأحواش والأسطح ومداخل الفلل لإزالة التكلسات، بقع الشمس، وتراكمات الأملاح والدهان مع معالجة حماية مانعة للامتصاص."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ما الفرق بين جلي البلاط بالطريقة التقليدية وماكينات كلياندكس؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "الطرق التقليدية تستخدم أحجار جلي خشنة تسبب خدوشاً وتآكلاً لطبقة البلاط وتصدر غباراً كثيفاً، بينما ماكينات كلياندكس الإيطالية تعتمد على أقراص الألماس المائي المتدرجة التي تسوي السطح بدقة مليمترية وتمنحه لمعاناً بلورياً يدوم لسنوات."
+          }
+        }
+      ]
+    }
+  ]
+});
+
+const steps = [
+  {
+    num: '01',
+    title: 'المعاينة والفحص الميداني المجاني',
+    desc: 'يقوم خبراؤنا تحت إشراف الأستاذ أمير خان بفحص نوع البلاط وقياس فروق الارتفاع (Lippage) وتحديد درجات أقراص الألماس المناسبة.'
+  },
+  {
+    num: '02',
+    title: 'تسوية الفواصل وطحن الشوائب',
+    desc: 'طحن أولي بأقراص الألماس المعدنية لتسوية أي بروز أو خشونة بين ألواح البلاط وجعل الأرضية مستوية تماماً كقطعة واحدة.'
+  },
+  {
+    num: '03',
+    title: 'تنظيف وترميم الترويبة بالإيبوكسي',
+    desc: 'تفريغ الفواصل التالفة وتعبئتها بمواد ترويبة أصلية أو إيبوكسي عالي الالتصاق لمنع تسرب المياه وتراكم الأوساخ.'
+  },
+  {
+    num: '04',
+    title: 'الصقل والتنعيم المتدرج بالألماس المائي',
+    desc: 'المرور بـ 5 إلى 7 درجات نعومة متدرجة (من الحبيبات الخشنة إلى التنعيم الفائق) لإزالة أدق الخدوش السطحية.'
+  },
+  {
+    num: '05',
+    title: 'البلورة وتطبيق طبقة الحماية النانو',
+    desc: 'تطبيق بودرة الكريستال الإيطالية التي تتفاعل حرارياً لتمنح السطح لمعة زجاجية عاكسة، متبوعة بطبقة عزل ضد البقع والسوائل.'
+  }
+];
+
+const tileTypes = [
+  {
+    title: 'بلاط التيرازو والبلدي التراثي',
+    desc: 'إعادة إحياء بلاط التيرازو القديم وإبراز حبيبات الحجر الطبيعي الملونة بلمعة عصرية متجددة ومقاومة للتآكل.',
+    icon: 'texture'
+  },
+  {
+    title: 'بلاط الأحواش والأسطح والممرات',
+    desc: 'إزالة التكلسات، بقع الصدأ، والزيوت المتراكمة على بلاط الحوش الخارجي مع تطبيق طبقة مانعة للانزلاق.',
+    icon: 'deck'
+  },
+  {
+    title: 'بلاط الصالات والمجالس والفلل',
+    desc: 'تسوية الفواصل وإخفاء العيوب لمنح صالات الاستقبال مظهراً فندقياً فخماً يعكس الإضاءة بشكل متناسق.',
+    icon: 'domain'
+  },
+  {
+    title: 'بلاط المنشآت والمحلات التجارية',
+    desc: 'جلي سريع وعالي التحمل لأرضيات الأسواق والمعارض والمستودعات لتحمل حركة السير الكثيفة بأسعار منافسة.',
+    icon: 'storefront'
+  }
+];
+---
+
+<BaseLayout
+  {title}
+  {description}
+  lang="ar"
+  canonical={SITE.url + '/ar/services/tile-polishing/'}
+  hreflangAr={SITE.url + '/ar/services/tile-polishing/'}
+  hreflangEn={SITE.url + '/en/services/tile-polishing/'}
+  schemaJson={schema}
+>
+  <Header lang="ar" currentPage="services" />
+
+  <PageHero
+    lang="ar"
+    title="جلي وتلميع البلاط بحفر الباطن"
+    subtitle="خدمات احترافية متخصصة في جلي وصيانة كافة أنواع البلاط والتيرازو وأرضيات الأحواش بأحدث ماكينات كلياندكس الإيطالية وبدون غبار."
+    badge="شركة جلي بلاط معتمدة"
+    bg="navy"
+    accentIcon="diamond"
+    breadcrumb={[
+      { label: 'الرئيسية', href: sitePath('/') },
+      { label: 'خدماتنا', href: sitePath('/ar/services/') },
+      { label: 'جلي وتلميع البلاط' }
+    ]}
+  />
+
+  <!-- Main Content Overview Section -->
+  <section class="py-16 lg:py-24 bg-[#fcf9f2]">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 flex flex-col gap-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#fedb98] text-[#735b24] text-xs font-bold w-fit">
+            <span class="material-symbols-outlined text-[16px]">verified</span>
+            أفضل شركة جلي بلاط بحفر الباطن
+          </div>
+          <h2 class="text-3xl lg:text-4xl font-bold text-[#001026] leading-snug">
+            استعد بريق أرضياتك مع أحدث تقنيات جلي البلاط الماسي
+          </h2>
+          <p class="text-base lg:text-lg text-[#44474e] leading-relaxed">
+            إذا كنت تبحث عن <strong>جلي بلاط حفر الباطن</strong> أو تعاني من بهتان الأرضيات، تراكم الأوساخ بين الفواصل، أو خشونة سطح البلاط، فإن مؤسستنا توفر لك الحل الجذري الأحدث في المملكة. لا نعتمد على المواد الحمضية (الأسيد) التي تؤذي البلاط، بل نستخدم أحدث ماكينات <strong>Klindex الإيطالية</strong> ذات الأقراص الماسية المتعددة.
+          </p>
+          <p class="text-base text-[#44474e] leading-relaxed">
+            سواء كنت ترغب في جلي بلاط فيلا جديدة بعد انتهاء أعمال البناء، أو ترميم بلاط قديم في منزلك بحفر الباطن، نقدم لك عملاً نظيفاً 100% بنظام الشفط المائي وبدون أي غبار يعكر صفو منزلك.
+          </p>
+
+          <div class="grid grid-cols-2 gap-4 pt-2">
+            <div class="flex items-center gap-2.5 p-3 rounded-lg bg-white border border-[#e5e2db] shadow-sm">
+              <span class="material-symbols-outlined text-[#735b24] text-2xl">check_circle</span>
+              <span class="text-xs lg:text-sm font-bold text-[#001026]">تسوية كاملة لفروق الفواصل</span>
+            </div>
+            <div class="flex items-center gap-2.5 p-3 rounded-lg bg-white border border-[#e5e2db] shadow-sm">
+              <span class="material-symbols-outlined text-[#735b24] text-2xl">water_drop</span>
+              <span class="text-xs lg:text-sm font-bold text-[#001026]">جلي مائي خالي من الغبار 100%</span>
+            </div>
+            <div class="flex items-center gap-2.5 p-3 rounded-lg bg-white border border-[#e5e2db] shadow-sm">
+              <span class="material-symbols-outlined text-[#735b24] text-2xl">auto_awesome</span>
+              <span class="text-xs lg:text-sm font-bold text-[#001026]">لمعان كريستالي عاكس</span>
+            </div>
+            <div class="flex items-center gap-2.5 p-3 rounded-lg bg-white border border-[#e5e2db] shadow-sm">
+              <span class="material-symbols-outlined text-[#735b24] text-2xl">verified_user</span>
+              <span class="text-xs lg:text-sm font-bold text-[#001026]">ضمان رسمي معتمد على العمل</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-4 pt-4">
+            <a
+              href={`https://wa.me/${SITE.waNumber}?text=${encodeURIComponent('السلام عليكم، أرغب في حجز معاينة مجانية لخدمة جلي وتلميع البلاط بحفر الباطن')}`}
+              target="_blank"
+              rel="noopener"
+              class="inline-flex items-center justify-center gap-2 bg-[#002c0f] text-[#66ff8e] px-6 py-4 rounded-xl font-bold text-sm shadow-md hover:shadow-lg transition-all"
+            >
+              <span class="material-symbols-outlined text-xl">chat</span>
+              احجز معاينة مجانية عبر واتساب
+            </a>
+            <a
+              href={`tel:${SITE.phone}`}
+              class="inline-flex items-center justify-center gap-2 bg-[#001026] text-white px-6 py-4 rounded-xl font-bold text-sm shadow-sm hover:bg-[#0b2545] transition-all"
+            >
+              <span class="material-symbols-outlined text-xl">call</span>
+              <span dir="ltr">{SITE.phoneDisplay}</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 relative">
+          <div class="relative bg-white p-3 rounded-2xl shadow-xl border border-[#e5e2db]">
+            <img
+              src="/images/client/room-tile.jpg"
+              alt="جلي وتلميع البلاط بحفر الباطن بأحدث الماكينات الإيطالية"
+              class="w-full h-[400px] object-cover rounded-xl"
+              width="600"
+              height="400"
+              loading="lazy"
+            />
+            <div class="absolute bottom-6 inset-x-6 bg-[#001026]/90 backdrop-blur-md p-4 rounded-xl text-white">
+              <p class="font-bold text-sm text-[#ffdf9f]">تسوية وطحن ماسي للبلاط</p>
+              <p class="text-xs text-white/80 mt-1">إشراف ميداني مباشر من الأستاذ أمير خان في جميع أحياء حفر الباطن</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Step-by-Step Technical Process -->
+  <section class="py-20 bg-white border-y border-[#e5e2db]">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-bold text-[#735b24] uppercase tracking-wider bg-[#f6f3ec] px-3.5 py-1.5 rounded-full border border-[#e5e2db]">
+          دقة إيطالية معتمدة
+        </span>
+        <h2 class="text-3xl lg:text-4xl font-bold text-[#001026] mt-4 mb-4">
+          مراحل جلي وتلميع البلاط الاحترافية
+        </h2>
+        <p class="text-base text-[#44474e]">
+          نتبع بروتوكولاً هندسياً صارماً في تسوية وصقل الأرضيات لضمان أطول عمر افتراضي للمعان دون إيذاء سطح البلاط.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {steps.map(s => (
+          <div class="bg-[#fcf9f2] p-8 rounded-2xl border border-[#e5e2db] shadow-sm hover:shadow-md transition-shadow relative">
+            <span class="text-4xl font-extrabold text-[#735b24]/20 absolute top-6 left-6 font-mono">{s.num}</span>
+            <div class="w-10 h-10 rounded-xl bg-[#001026] text-[#ffdf9f] flex items-center justify-center font-bold text-sm mb-6">
+              {s.num}
+            </div>
+            <h3 class="text-lg font-bold text-[#001026] mb-3">{s.title}</h3>
+            <p class="text-sm text-[#44474e] leading-relaxed">{s.desc}</p>
+          </div>
+        ))}
+
+        <!-- Free Test Square Meter Box -->
+        <div class="bg-gradient-to-br from-[#001026] to-[#0b2545] p-8 rounded-2xl text-white flex flex-col justify-between shadow-lg">
+          <div>
+            <span class="material-symbols-outlined text-4xl text-[#fedb98] mb-4">science</span>
+            <h3 class="text-xl font-bold mb-3 text-white">عينة تجريبية مجانية 100%</h3>
+            <p class="text-sm text-white/80 leading-relaxed mb-6">
+              نقدم لك جلي عينة حية على مساحة متر مربع من أرضيتك لترى الفرق بعينك قبل توقيع أي اتفاق.
+            </p>
+          </div>
+          <a
+            href={`tel:${SITE.phone}`}
+            class="w-full py-3 text-center bg-[#fedb98] text-[#001026] rounded-xl font-bold text-sm hover:bg-white transition-colors"
+          >
+            اطلب المعاينة والعينة الآن
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tile Types We Specialize In -->
+  <section class="py-20 bg-[#f6f3ec]">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold text-[#001026] mb-4">
+          أنواع البلاط التي نخدمها في حفر الباطن
+        </h2>
+        <p class="text-base text-[#44474e]">
+          لكل نوع أرضية طريقة جلي مخصصة ونوع أقراص ألماس محدد لضمان النتيجة الفضلى دون إتلاف النقشة أو اللون الأصلي.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {tileTypes.map(t => (
+          <div class="bg-white p-8 rounded-2xl border border-[#e5e2db] shadow-sm flex items-start gap-5">
+            <div class="w-14 h-14 rounded-2xl bg-[#001026] text-[#ffdf9f] flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-2xl">{t.icon}</span>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-[#001026] mb-2">{t.title}</h3>
+              <p class="text-sm text-[#44474e] leading-relaxed">{t.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section with Schema Integration -->
+  <section class="py-20 bg-white">
+    <div class="max-w-5xl mx-auto px-6 lg:px-12">
+      <div class="text-center mb-14">
+        <span class="text-xs font-bold text-[#735b24] bg-[#fedb98]/40 px-3 py-1 rounded-full">إجابات الخبراء</span>
+        <h2 class="text-3xl lg:text-4xl font-bold text-[#001026] mt-3">الأسئلة الشائعة عن جلي البلاط بحفر الباطن</h2>
+      </div>
+
+      <div class="flex flex-col gap-4">
+        <div class="p-6 rounded-xl bg-[#fcf9f2] border border-[#e5e2db]">
+          <h3 class="font-bold text-[#001026] text-lg mb-2">كم سعر جلي البلاط في حفر الباطن للمتر المربع؟</h3>
+          <p class="text-sm text-[#44474e] leading-relaxed">
+            يبدأ سعر جلي البلاط في حفر الباطن من 12 إلى 25 ريال للمتر المربع. يتحدد السعر الدقيق بناءً على مساحة الأرضية، نوع البلاط، ودرجة التسوية المطلوبة للفواصل. المعاينة الميدانية مجانية بالكامل.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-xl bg-[#fcf9f2] border border-[#e5e2db]">
+          <h3 class="font-bold text-[#001026] text-lg mb-2">هل يسبب جلي البلاط أي غبار داخل المنزل؟</h3>
+          <p class="text-sm text-[#44474e] leading-relaxed">
+            لا إطلاقاً. نستخدم ماكينات كلياندكس Klindex الإيطالية بنظام الجلي المائي المزود بشفاطات ميكانيكية فورية، مما يضمن بيئة عمل نظيفة 100% دون الحاجة إلى تغطية الجدران أو إخلاء المنزل في معظم الأحيان.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-xl bg-[#fcf9f2] border border-[#e5e2db]">
+          <h3 class="font-bold text-[#001026] text-lg mb-2">هل يمكن جلي بلاط الأحواش والأسطح الخارجية؟</h3>
+          <p class="text-sm text-[#44474e] leading-relaxed">
+            نعم، نوفر خدمة متخصصة لجلي بلاط الأحواش الخارجية والمداخل والأسطح لإزالة التكلسات الناتجة عن مياه الأمطار أو أشعة الشمس الحارقة وإعادة لونه الأصلي البراق مع معالجة عازلة مانعة للانزلاق.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-xl bg-[#fcf9f2] border border-[#e5e2db]">
+          <h3 class="font-bold text-[#001026] text-lg mb-2">ما الفرق بين جلي البلاط بالطريقة التقليدية وماكينات كلياندكس الإيطالية؟</h3>
+          <p class="text-sm text-[#44474e] leading-relaxed">
+            الصاروخ العادي والطرق التقليدية تترك خطوطاً وحفراً واضحة في البلاط وتضعف طبقة السطح، بينما ماكينات كلياندكس تعتمد على كواكب ماسية دوارة تقوم بتسوية السطح مليمتر بملم مع صقل ناعم يمنح لمعاناً زجاجياً متناسقاً.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Internal Links to Other Key Services -->
+  <section class="py-12 bg-[#001026] text-white">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div>
+          <h3 class="text-xl font-bold text-[#ffdf9f]">خدمات إضافية نوفرها بحفر الباطن:</h3>
+          <p class="text-xs text-white/70 mt-1">تصفح خدماتنا المتخصصة للأرضيات والرخام الطبيعي</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href={sitePath('/ar/services/marble-polishing/')} class="px-4 py-2 rounded-lg bg-white/10 hover:bg-[#fedb98] hover:text-[#001026] text-xs font-bold transition-colors">
+            جلي وتلميع الرخام
+          </a>
+          <a href={sitePath('/ar/services/tile-cleaning/')} class="px-4 py-2 rounded-lg bg-white/10 hover:bg-[#fedb98] hover:text-[#001026] text-xs font-bold transition-colors">
+            تنظيف البلاط والسيراميك
+          </a>
+          <a href={sitePath('/ar/pricing/')} class="px-4 py-2 rounded-lg bg-white/10 hover:bg-[#fedb98] hover:text-[#001026] text-xs font-bold transition-colors">
+            قائمة الأسعار وفريق العمل
+          </a>
+          <a href={sitePath('/ar/service-areas/')} class="px-4 py-2 rounded-lg bg-white/10 hover:bg-[#fedb98] hover:text-[#001026] text-xs font-bold transition-colors">
+            أحياء حفر الباطن
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ContactForm lang="ar" />
+  <Footer lang="ar" />
+  <MobileCTABar lang="ar" />
+</BaseLayout>

@@ -17,19 +17,48 @@ const schema = JSON.stringify({
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebSite",
+      "@id": `${SITE.url}/en/#website`,
+      "url": `${SITE.url}/en/`,
+      "name": "JaliBlaat Al Batin | Marble & Floor Polishing",
+      "description": "Professional marble, tile, and floor polishing services in Hafar Al-Batin with Italian Klindex diamond machinery.",
+      "inLanguage": ["en", "ar"],
+      "publisher": { "@id": `${SITE.url}/en/#business` }
+    },
+    {
       "@type": "HomeAndConstructionBusiness",
       "@id": `${SITE.url}/en/#business`,
       "name": "JaliBlaat Al Batin | Marble & Floor Polishing",
       "alternateName": [
-        "جلي بلاط حفرالباطن",
+        "جلي بلاط حفر الباطن",
         "JaliBlaat Al Batin",
-        "JaliBlaat Al Batin Luxury Stoneworks",
-        "Tile & Marble Polishing Services in Hafar Al-Batin"
+        "JaliBlaat Al Batin Luxury Stoneworks"
       ],
+      "founder": {
+        "@type": "Person",
+        "name": "Amir Khan",
+        "jobTitle": "Owner & Operations Director"
+      },
       "url": `${SITE.url}/en/`,
       "telephone": SITE.phone,
+      "email": SITE.email,
       "image": `${SITE.url}/images/og-default.jpg`,
-      "priceRange": "$$",
+      "priceRange": "SAR 12 - SAR 35",
+      "currenciesAccepted": "SAR",
+      "paymentAccepted": "Cash, Credit Card, Bank Transfer, Mada",
+      "hasMap": "https://maps.google.com/maps?q=Hafar+Al+Batin,+Saudi+Arabia",
+      "sameAs": [
+        SITE.harajUrl,
+        SITE.tiktokUrl
+      ],
+      "knowsAbout": [
+        "Natural Marble Polishing & Honing",
+        "Porcelain & Ceramic Tile Scrubbing",
+        "Terrazzo Grinding & High-Gloss Crystallization",
+        "Granite Sealing & Stain Protection",
+        "Italian Epoxy Grout Joint Restoration",
+        "Diamond Disc Wet Grinding"
+      ],
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "King Faisal Road",
@@ -144,8 +173,8 @@ const schema = JSON.stringify({
 ---
 
 <PageLayout
-  title="Marble & Floor Polishing in Hafar Al-Batin | JaliBlaat"
-  description="Expert marble, tile and ceramic polishing in Hafar Al-Batin. Italian diamond machines, free inspection, written warranty. Call: +966539811299"
+  title="Tile Polishing Hafar Al Batin | Tile & Marble Polishing Company"
+  description="Top tile polishing and tile cleaning company in Hafar Al Batin, Saudi Arabia. Expert marble polishing with Italian Klindex machinery. Free inspection: +966539811299"
   lang="en"
   canonical="https://jaliblaathafar.com/en/"
   hreflangAr="https://jaliblaathafar.com/"

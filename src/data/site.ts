@@ -7,6 +7,9 @@ export const SITE = {
   nameEn:       'JaliBlaat Al Batin',
   tagline:      'خدمات جلي وتلميع الرخام والأرضيات — حفر الباطن',
   taglineEn:    'Luxury Marble & Floor Restoration — Hafar Al-Batin',
+  owner:        'أمير خان',
+  ownerEn:      'Amir Khan',
+  ownerDisplay: 'أمير خان (Amir Khan)',
   url:          'https://jaliblaathafar.com',
   phone:        '+966539811299',          // primary phone number
   phoneDisplay: '+966 53 981 1299',       // shown to users
@@ -15,6 +18,10 @@ export const SITE = {
   email:        'jaly.balat.hafar@gmail.com',
   emailAlt:     'aamirwafa89@gmail.com',
   waNumber:     '966539811299',           // WhatsApp number (no +)
+  harajUrl:     'https://haraj.com.sa/users/%D8%AC%D9%84%D9%8A%20%D8%A8%D9%84%D8%A7%D8%B7%20%D8%AD%D9%81%D8%B1%D8%A7%D9%84%D8%A8%D8%A7%D8%B7%D9%86/',
+  harajHandle:  'جلي بلاط حفرالباطن',
+  tiktokUrl:    'https://www.tiktok.com/@tilecleaningservices',
+  tiktokHandle: '@tilecleaningservices',
   waMessageAr:  'السلام عليكم، أرغب في الاستفسار عن خدمة جلي الأرضيات في حفر الباطن',
   waMessageEn:  'Hello, I would like to inquire about tile polishing services in Hafar Al-Batin',
   hours:        'يومياً: 7:00 ص - 11:00 م',

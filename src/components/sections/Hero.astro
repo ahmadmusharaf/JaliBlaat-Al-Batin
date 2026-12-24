@@ -1,6 +1,6 @@
 ---
 // src/components/sections/Hero.astro
-import { SITE, waLink } from '../../data/site';
+import { SITE, sitePath, waLink } from '../../data/site';
 
 export interface Props {
   lang?: 'ar' | 'en';
@@ -34,17 +34,17 @@ const isAr = lang === 'ar';
         <h1 class="text-4xl lg:text-5xl font-bold text-[#001026] tracking-tight leading-tight">
           {isAr
             ? <>
-                <span class="block text-[#001026]">جلي وتلميع الرخام والبلاط بحفر الباطن</span>
-                <span class="text-2xl lg:text-3xl text-[#735b24] font-semibold block mt-1">خبرة معتمدة وأحدث المعدات الإيطالية</span>
+                <span class="block text-[#001026]">جلي بلاط حفر الباطن</span>
+                <span class="text-2xl lg:text-3xl text-[#735b24] font-semibold block mt-1">شركة جلي وتلميع البلاط والرخام بحفر الباطن</span>
               </>
-            : <>Marble & Floor Polishing in Hafar Al&#8209;Batin<br /><span class="text-[#735b24]">Luxury Stone & Tile Restoration</span></>}
+            : <>Tile Polishing in Hafar Al&#8209;Batin<br /><span class="text-[#735b24]">Tile & Marble Polishing Company</span></>}
         </h1>
 
         <!-- Subtitle -->
         <p class="text-lg text-[#44474e] max-w-2xl leading-relaxed">
           {isAr
-            ? 'خدمات احترافية متكاملة في جلي وصيانة الرخام، البلاط، السيراميك، والبورسلان بأقراص الألماس المائي ومكائن كلياندكس الإيطالية. معاينة ميدانية مجانية وضمان رسمي مكتوب.'
-            : 'Professional tile, marble, and floor polishing services using Italian diamond grinding machines and crystal polishing compounds — restoring your floors to a flawless mirror finish.'}
+            ? 'خدمات متكاملة من شركة جلي بلاط بحفر الباطن المتخصصة في جلي وصيانة الرخام، البلاط، السيراميك، والبورسلان بأقراص الألماس المائي وماكينات كلياندكس الإيطالية. معاينة مجانية وضمان معتمد.'
+            : 'Professional tile polishing and marble cleaning company in Hafar Al-Batin. Precision stone restoration using Italian Klindex diamond machinery and crystal sealants. Free on-site inspection.'}
         </p>
 
         <!-- CTA buttons -->
@@ -63,11 +63,27 @@ const isAr = lang === 'ar';
           </a>
         </div>
 
-        <a href="#services"
-           class="inline-flex items-center gap-2 text-[#735b24] hover:text-[#1c1c18] transition-colors text-sm font-semibold underline underline-offset-4 w-fit">
-          <span>{isAr ? 'استكشف خدماتنا' : 'Explore our services'}</span>
-          <span class="material-symbols-outlined text-[15px]">{isAr ? 'arrow_downward' : 'arrow_downward'}</span>
-        </a>
+        <div class="flex flex-wrap items-center gap-4 pt-1">
+          <a href={isAr ? sitePath('/ar/services/') : sitePath('/en/services/')}
+             class="inline-flex items-center gap-2 text-[#735b24] hover:text-[#1c1c18] transition-colors text-sm font-semibold underline underline-offset-4 w-fit">
+            <span>{isAr ? 'استكشف كافة خدمات الجلي والتلميع' : 'Explore all floor restoration services'}</span>
+            <span class="material-symbols-outlined text-[15px]">{isAr ? 'arrow_back' : 'arrow_forward'}</span>
+          </a>
+
+          <a href={SITE.tiktokUrl}
+             target="_blank"
+             rel="me noopener noreferrer"
+             aria-label={isAr ? 'تابع أعمالنا على تيك توك' : 'Follow our work on TikTok'}
+             class="inline-flex items-center gap-2 bg-white hover:bg-[#010101] text-[#001026] hover:text-white border border-[#e5e2db] hover:border-[#010101] transition-all duration-200 px-3.5 py-2 rounded-full text-xs font-bold shadow-sm group">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-4 h-4 shrink-0" aria-hidden="true">
+              <path fill="#25F4EE" d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z" transform="translate(-0.6 -0.4)" />
+              <path fill="#FE2C55" d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z" transform="translate(0.6 0.4)" />
+              <path fill="currentColor" d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z" />
+            </svg>
+            <span>{isAr ? 'شاهد أعمالنا على تيك توك' : 'Watch on TikTok'}</span>
+            <span dir="ltr" class="opacity-65 font-['Inter'] hidden sm:inline">{SITE.tiktokHandle}</span>
+          </a>
+        </div>
       </div>
 
       <!-- Hero image mosaic -->
@@ -79,8 +95,8 @@ const isAr = lang === 'ar';
             <img
               src="/images/client/villa-hall.jpg"
               alt={isAr
-                ? 'جلي وتلميع أرضية رخام في فيلا بحفر الباطن'
-                : 'Luxury marble floor polishing in Hafar Al-Batin villa'}
+                ? 'جلي بلاط حفر الباطن - شركة جلي وتلميع رخام وبلاط فلل'
+                : 'Tile Polishing Hafar Al-Batin - Luxury Villa Marble and Tile Restoration'}
               class="w-full h-full object-cover"
               width="600" height="420"
               loading="eager"

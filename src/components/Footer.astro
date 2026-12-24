@@ -56,12 +56,28 @@ const isAr = lang === 'ar';
         </h3>
         <ul class="flex flex-col gap-2.5 text-sm text-white/70">
           {(isAr
-            ? ['جلي الرخام الطبيعي والكريستال','جلي البلاط والسيراميك والبورسلان','تنظيف الأرضيات العميق','إصلاح الفواصل والشقوق بالإيبوكسي','تلميع الحجر الطبيعي والغرانيت','طلاء النانو للحماية']
-            : ['Natural Marble Polish & Crystal','Tile, Ceramic & Porcelain Restoration','Deep Floor Scrubbing & Stripping','Grout & Crack Epoxy Repair','Natural Stone & Granite Polish','Nano Protective Coating']
+            ? [
+                { label: 'جلي وتلميع البلاط', href: sitePath('/ar/services/tile-polishing/') },
+                { label: 'جلي وتلميع الرخام الطبيعي', href: sitePath('/ar/services/marble-polishing/') },
+                { label: 'تنظيف البلاط والسيراميك', href: sitePath('/ar/services/tile-cleaning/') },
+                { label: 'طحن التيرازو والبلاط البلدي', href: sitePath('/ar/services/tile-polishing/') },
+                { label: 'ترميم مغاسل الرخام والدرج', href: sitePath('/ar/services/marble-polishing/') },
+                { label: 'قائمة الأسعار وفريق العمل', href: sitePath('/ar/pricing/') }
+              ]
+            : [
+                { label: 'Tile Polishing in Hafar Al-Batin', href: sitePath('/en/services/tile-polishing/') },
+                { label: 'Natural Marble Polishing', href: sitePath('/en/services/marble-polishing/') },
+                { label: 'Tile & Ceramic Deep Cleaning', href: sitePath('/en/services/tile-cleaning/') },
+                { label: 'Terrazzo Floor Grinding', href: sitePath('/en/services/tile-polishing/') },
+                { label: 'Marble Stairs & Sinks', href: sitePath('/en/services/marble-polishing/') },
+                { label: 'Pricing & Team', href: sitePath('/en/pricing/') }
+              ]
           ).map(s => (
-            <li class="flex items-center gap-2">
-              <span class="w-1 h-1 rounded-full bg-[#ffdf9f] shrink-0"></span>
-              {s}
+            <li>
+              <a href={s.href} class="flex items-center gap-2 hover:text-[#ffdf9f] transition-colors">
+                <span class="w-1 h-1 rounded-full bg-[#ffdf9f] shrink-0"></span>
+                <span>{s.label}</span>
+              </a>
             </li>
           ))}
         </ul>
@@ -80,6 +96,15 @@ const isAr = lang === 'ar';
             </li>
           ))}
         </ul>
+        <div class="mt-4 pt-3 border-t border-white/10">
+          <a
+            href={isAr ? sitePath('/ar/service-areas/') : sitePath('/en/service-areas/')}
+            class="text-xs text-[#ffdf9f] hover:text-white hover:underline flex items-center gap-1 font-semibold"
+          >
+            <span>{isAr ? 'عرض خريطة التغطية لجميع الأحياء الـ 12' : 'View all 12 districts coverage map'}</span>
+            <span class="material-symbols-outlined text-sm">{isAr ? 'arrow_back' : 'arrow_forward'}</span>
+          </a>
+        </div>
       </div>
 
       <!-- Contact column -->
@@ -121,6 +146,30 @@ const isAr = lang === 'ar';
               <div>{isAr ? `${SITE.address.city}، ${SITE.address.region}` : 'Hafar Al-Batin, Eastern Province, KSA'}</div>
             </div>
           </li>
+          <li class="flex items-start gap-3">
+            <span class="material-symbols-outlined text-[18px] text-[#ffdf9f] mt-0.5">storefront</span>
+            <div>
+              <div class="text-white/50 text-xs mb-0.5">{isAr ? 'حسابنا على حراج' : 'Haraj Profile'}</div>
+              <a href={SITE.harajUrl} target="_blank" rel="me noopener noreferrer"
+                 class="text-white font-semibold hover:text-[#ffdf9f] transition-colors">
+                {isAr ? SITE.harajHandle : 'Haraj.com.sa Official'}
+              </a>
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-[18px] h-[18px] mt-0.5 shrink-0" aria-hidden="true">
+              <path fill="#25F4EE" d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z" transform="translate(-0.6 -0.4)" />
+              <path fill="#FE2C55" d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z" transform="translate(0.6 0.4)" />
+              <path fill="#ffffff" d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z" />
+            </svg>
+            <div>
+              <div class="text-white/50 text-xs mb-0.5">{isAr ? 'حسابنا على تيك توك' : 'TikTok'}</div>
+              <a href={SITE.tiktokUrl} target="_blank" rel="me noopener noreferrer" dir="ltr"
+                 class="text-white font-semibold hover:text-[#25F4EE] transition-colors font-['Inter']">
+                {SITE.tiktokHandle}
+              </a>
+            </div>
+          </li>
         </ul>
       </div>
 
@@ -150,17 +199,27 @@ const isAr = lang === 'ar';
 
 
       <!-- Quick Nav Links -->
-      <div class="flex items-center gap-4 text-white/40">
-        <a href={isAr ? sitePath('/') : sitePath('/en/')} class="hover:text-white/80 transition-colors">
+      <div class="flex flex-wrap items-center gap-3 md:gap-4 text-white/50 text-xs">
+        <a href={isAr ? sitePath('/') : sitePath('/en/')} class="hover:text-white transition-colors">
           {isAr ? 'الرئيسية' : 'Home'}
         </a>
-        <a href={isAr ? sitePath('/ar/services/') : sitePath('/en/services/')} class="hover:text-white/80 transition-colors">
+        <a href={isAr ? sitePath('/ar/services/') : sitePath('/en/services/')} class="hover:text-white transition-colors">
           {isAr ? 'خدماتنا' : 'Services'}
         </a>
-        <a href={isAr ? sitePath('/ar/pricing/') : sitePath('/en/pricing/')} class="hover:text-white/80 transition-colors">
-          {isAr ? 'فريقنا وعملنا' : 'Team & Workflow'}
+        <a href={isAr ? sitePath('/ar/our-work/') : sitePath('/en/our-work/')} class="hover:text-white transition-colors">
+          {isAr ? 'معرض أعمالنا' : 'Our Work'}
         </a>
-        <a href={isAr ? sitePath('/en/') : sitePath('/')} class="hover:text-white/80 transition-colors">
+        <a href={isAr ? sitePath('/ar/pricing/') : sitePath('/en/pricing/')} class="hover:text-white transition-colors">
+          {isAr ? 'الأسعار وفريقنا' : 'Pricing & Team'}
+        </a>
+        <a href={isAr ? sitePath('/ar/service-areas/') : sitePath('/en/service-areas/')} class="hover:text-white transition-colors">
+          {isAr ? 'مناطق الخدمة' : 'Service Areas'}
+        </a>
+        <a href={isAr ? sitePath('/ar/contact/') : sitePath('/en/contact/')} class="hover:text-white transition-colors">
+          {isAr ? 'اتصل بنا' : 'Contact Us'}
+        </a>
+        <span class="opacity-30">|</span>
+        <a href={isAr ? sitePath('/en/') : sitePath('/')} class="hover:text-[#ffdf9f] transition-colors font-semibold">
           {isAr ? 'English' : 'العربية'}
         </a>
       </div>

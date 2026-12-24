@@ -22,6 +22,23 @@ export default defineConfig({
           en: 'en',
         },
       },
+      serialize(item) {
+        if (item.url === 'https://jaliblaathafar.com/' || item.url === 'https://jaliblaathafar.com/en/') {
+          item.changefreq = 'weekly';
+          item.priority = 1.0;
+        } else if (item.url.includes('/services/') || item.url.includes('/pricing/')) {
+          item.changefreq = 'weekly';
+          item.priority = 0.9;
+        } else if (item.url.includes('/service-areas/') || item.url.includes('/our-work/')) {
+          item.changefreq = 'monthly';
+          item.priority = 0.85;
+        } else {
+          item.changefreq = 'monthly';
+          item.priority = 0.7;
+        }
+        item.lastmod = new Date();
+        return item;
+      },
     }),
   ],
 });

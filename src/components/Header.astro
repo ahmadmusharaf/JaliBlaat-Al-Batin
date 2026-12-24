@@ -38,16 +38,29 @@ const switchLang = isAr ? { href: sitePath('/en/'), label: 'English' } : { href:
   <div class="bg-[#0b2545] text-white/90 hidden md:block text-xs font-medium font-['Inter']">
     <div class="max-w-7xl mx-auto px-6 lg:px-12 h-10 flex items-center justify-between gap-4">
 
-      <div class="flex items-center gap-5 overflow-hidden text-ellipsis whitespace-nowrap">
-        <span class="flex items-center gap-1.5 text-[#ffdf9f]">
-          <span class="material-symbols-outlined text-[15px]">location_on</span>
-          {isAr
-            ? <span>جلي بلاط حفر الباطن · نخدم كافة الأحياء (العزيزية، الخالدية، المحمدية، أبو موسى، الروضة)</span>
-            : <span>Serving all Hafar Al-Batin districts — Al-Aziziyah, Al-Khalidiyah, Al-Muhammadiyah & more</span>}
+      <div class="flex items-center gap-4 min-w-0">
+        <span class="flex items-center gap-1.5 text-[#ffdf9f] min-w-0">
+          <span class="material-symbols-outlined text-[15px] shrink-0">location_on</span>
+          <span class="truncate">
+            {isAr
+              ? 'جلي بلاط حفر الباطن · نخدم كافة الأحياء (العزيزية، الخالدية، المحمدية، أبو موسى، الروضة)'
+              : 'Serving all Hafar Al-Batin districts — Al-Aziziyah, Al-Khalidiyah, Al-Muhammadiyah & more'}
+          </span>
         </span>
-        <span class="hidden lg:flex items-center gap-1.5 opacity-80">
-          <span class="material-symbols-outlined text-[15px]">schedule</span>
-          {isAr ? SITE.hours : SITE.hoursEn}
+        <span class="hidden lg:flex items-center gap-2.5 shrink-0">
+          <a href={SITE.tiktokUrl}
+             target="_blank"
+             rel="me noopener noreferrer"
+             aria-label={isAr ? 'تابعنا على تيك توك' : 'Follow us on TikTok'}
+             title={isAr ? 'تيك توك' : 'TikTok'}
+             class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-white/10 hover:bg-white/20 text-white transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-4 h-4 shrink-0" aria-hidden="true">
+              <path fill="#25F4EE" d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z" transform="translate(-0.6 -0.4)" />
+              <path fill="#FE2C55" d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z" transform="translate(0.6 0.4)" />
+              <path fill="#ffffff" d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z" />
+            </svg>
+            <span class="text-[11px] font-semibold">TikTok</span>
+          </a>
         </span>
       </div>
 
